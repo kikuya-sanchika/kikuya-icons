@@ -15,7 +15,7 @@ select,.btn{padding:6px 10px;border:1px solid #ccc;border-radius:8px;background:
 .chip.on{background:#1a73e8;color:#fff}.chip b{font-weight:normal;opacity:.7;margin-left:3px}
 .lab{font-size:12px;color:#555;margin-right:2px}
 main{padding:8px 20px 60px}
-h2{font-size:16px;border-left:6px solid #1a73e8;padding-left:8px;margin:24px 0 10px}
+h2{font-size:16px;padding-top:4px;padding-bottom:4px;border-left:6px solid #1a73e8;padding-left:8px;margin:24px 0 10px}
 .w{display:flex;flex-wrap:wrap;gap:16px}
 .c{background:#fff;border-radius:12px;padding:12px;width:210px;box-shadow:0 1px 3px #0002;position:relative}
 .c.sel{outline:3px solid #1a73e8}
@@ -44,6 +44,14 @@ dialog input{width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;font
 dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 .lm{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:13px}.lm span{flex:1}
 .empty{color:#666;padding:30px;text-align:center}
+.c[draggable=true]{cursor:grab}.c.dragging{opacity:.35}
+.c.before{box-shadow:-6px 0 0 #1a73e8,0 1px 3px #0002}
+.w.drop{outline:3px dashed #1a73e8;outline-offset:6px;border-radius:12px}
+.w{min-height:60px}
+.tag[data-ed]{cursor:pointer}
+.delc{display:block;text-align:right;font-size:11px;color:#c00;cursor:pointer;margin-top:6px}
+.tr{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}.tr img{width:40px;height:40px;border-radius:50%}.tr span{flex:1}
+.hint{font-size:12px;color:#666;margin-top:6px}
 </style></head><body class="public">
 <header>
   <h1>アイコン集 <small id="count"></small>
@@ -52,11 +60,12 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
     <input type="search" id="q" placeholder="さがす（名前・説明・ラベル）">
     <select id="fCat"><option value="">分類：すべて</option></select>
     <select id="fMove"><option value="">動く／止まった：すべて</option><option value="g">動く絵があるもの</option><option value="p">止まった絵だけ</option></select>
-    <select id="sort"><option value="o">並び：記号順</option><option value="new">並び：新しい順</option><option value="name">並び：名前順</option></select>
+    <select id="sort"><option value="o">並び：台帳の順</option><option value="new">並び：新しい順</option><option value="name">並び：名前順</option></select>
     <select id="grp"><option value="c">分けかた：分類ごと</option><option value="l">分けかた：ラベルごと</option><option value="">分けかた：分けない</option></select>
     <button class="btn" id="bClear">条件をクリア</button>
   </div>
   <div class="chips" id="lchips"></div>
+  
   <div class="bar" id="selbar" style="display:none">
     <span class="lab"><b id="selN">0</b> 個えらんでいます</span>
     <button class="btn" id="sAll">表示中を全部えらぶ</button>
@@ -94,13 +103,15 @@ function card(x){
   let b='';
   if(x.url){b=x.g?'<button data-u="'+E(x.url.replace(/\.png$/i,'.gif'))+'">動く絵のURLをコピー</button><button class="g" data-u="'+E(x.url)+'">止まった絵のURLをコピー</button>':'<button data-u="'+E(x.url)+'">URLをコピー</button>'}
   else if(MODE!=='public')b='<div class="u" style="color:#c00">（公開していません）</div>';
-  const tags=x.l.map(l=>'<span class="tag">'+E(l)+(MODE==='app'?'<i data-rm="'+E(l)+'" title="外す">×</i>':'')+'</span>').join('');
-  return '<div class="c'+(st.sel.has(x.n)?' sel':'')+'" data-n="'+E(x.n)+'">'+(x.g?'<span class="m">動く</span>':'')+
+  const tags=x.l.map(l=>MODE==='app'?'<span class="tag" data-ed="'+E(l)+'" title="押すと名前を変えられます">'+E(l)+'<i data-rm="'+E(l)+'" title="外す">×</i></span>':'<span class="tag">'+E(l)+'</span>').join('');
+  const drag=MODE==='app'&&st.sort==='o'&&!st.selmode;
+  return '<div class="c'+(st.sel.has(x.n)?' sel':'')+'" data-n="'+E(x.n)+'"'+(drag?' draggable="true"':'')+'>'+(x.g?'<span class="m">動く</span>':'')+
     '<input type="checkbox" class="ck"'+(st.sel.has(x.n)?' checked':'')+'><img src="'+big+'" loading="lazy" data-big="'+big+'">'+
     '<div class="s"><img src="'+IMG(x.n)+'.png" loading="lazy"><b>'+E(x.n)+'</b></div><div class="d">'+E(x.d)+'</div>'+
     (x.u?'<div class="u">使用：'+E(x.u)+'</div>':'')+
     '<div class="cat">分類：'+E(x.c)+(MODE==='app'?' <a href="#" data-cat="1">変える</a>':'')+'</div>'+
-    '<div class="tags">'+tags+(MODE==='app'?'<span class="add" data-add="1">＋ラベル</span>':'')+'</div><div class="cb">'+b+'</div></div>';
+    '<div class="tags">'+tags+(MODE==='app'?'<span class="add" data-add="1">＋ラベル</span>':'')+'</div><div class="cb">'+b+'</div>'+
+    (MODE==='app'?'<span class="delc" data-del="1">このアイコンを削除</span>':'')+'</div>';
 }
 function render(){
   const cs=$('#fCat');cs.innerHTML='<option value="">分類：すべて</option>'+allCats().map(c=>'<option'+(c===st.cat?' selected':'')+'>'+E(c)+'</option>').join('');
@@ -114,7 +125,7 @@ function render(){
   else if(st.grp==='l'){const m=new Map();r.forEach(x=>(x.l.length?x.l:['（ラベルなし）']).forEach(l=>{if(!m.has(l))m.set(l,[]);m.get(l).push(x)}));
     groups=[...m].sort((a,b)=>a[0]==='（ラベルなし）'?1:b[0]==='（ラベルなし）'?-1:a[0].localeCompare(b[0],'ja'))}
   else groups=[['',r]];
-  $('#list').innerHTML=r.length?groups.map(([g,xs])=>(g?'<h2>'+E(g)+'（'+xs.length+'）</h2>':'')+'<div class="w">'+xs.map(card).join('')+'</div>').join(''):'<div class="empty">条件に合うアイコンがありません。</div>';
+  $('#list').innerHTML=r.length?groups.map(([g,xs])=>(g?'<h2>'+E(g)+'（'+xs.length+'）</h2>':'')+'<div class="w" data-g="'+E(g)+'">'+xs.map(card).join('')+'</div>').join(''):'<div class="empty">条件に合うアイコンがありません。</div>';
   $('#selN')&&($('#selN').textContent=st.sel.size);save();
 }
 async function api(p,body){
@@ -142,9 +153,19 @@ document.addEventListener('click',async e=>{
   if(t.closest('#big')){$('#big').style.display='none';return}
   if(t.dataset.l!==undefined&&t.classList.contains('chip')){const l=t.dataset.l;st.labs=st.labs.includes(l)?st.labs.filter(x=>x!==l):[...st.labs,l];render();return}
   const c=t.closest('.c');if(!c)return;const x=byName(c.dataset.n);
-  if(st.selmode&&!t.dataset.u&&!t.dataset.add&&!t.dataset.rm&&!t.dataset.cat){st.sel.has(x.n)?st.sel.delete(x.n):st.sel.add(x.n);render();return}
+  if(st.selmode&&!t.dataset.u&&!t.dataset.add&&!t.dataset.rm&&!t.dataset.cat&&!t.dataset.ed&&!t.dataset.del){st.sel.has(x.n)?st.sel.delete(x.n):st.sel.add(x.n);render();return}
   if(MODE!=='app')return;
   if(t.dataset.rm){setIcons([{n:x.n,l:x.l.filter(l=>l!==t.dataset.rm)}],'ラベル「'+t.dataset.rm+'」を外しました');return}
+  if(t.dataset.ed){const old=t.dataset.ed;
+    ask('「'+x.n+'」のラベル「'+old+'」を変える','<input id="li" list="ll" value="'+E(old)+'"><datalist id="ll">'+allLabels().map(([l])=>'<option value="'+E(l)+'">').join('')+'</datalist>'+
+      '<label style="display:block;font-size:13px;margin-top:10px"><input type="checkbox" id="lAll" style="width:auto"> ほかのアイコンの「'+E(old)+'」もまとめて変える</label>',d=>{
+      const v=clean(d.querySelector('#li').value);if(!v)return false;if(v===old)return;
+      const tg=d.querySelector('#lAll').checked?D.filter(y=>y.l.includes(old)):[x];
+      setIcons(tg.map(y=>({n:y.n,l:[...new Set(y.l.map(l=>l===old?v:l))]})),'ラベルを「'+v+'」に変えました')});return}
+  if(t.dataset.del){
+    const warn=(x.u?'\n\n⚠ このアイコンは「'+x.u+'」で使われています。':'')+(x.url?'\n\n⚠ 公開を押すと、このアイコンのURLは使えなくなります（Chat のアイコンなどに使っていると表示されなくなります）。':'');
+    if(!confirm('「'+x.n+'」を削除しますか？\n「削除したアイコン」から元に戻せます。'+warn))return;
+    try{const j=await api('delete',{n:x.n});D=j.icons;st.sel.delete(x.n);render();msg('「'+x.n+'」を削除しました（元に戻せます）')}catch(er){alert('削除できませんでした：'+er.message)}return}
   if(t.dataset.add){ask('「'+x.n+'」にラベルを付ける',labelInput('例：通知用、お気に入り、営業部'),d=>{const v=clean(d.querySelector('input').value);if(!v)return false;if(!x.l.includes(v))setIcons([{n:x.n,l:[...x.l,v]}],'ラベル「'+v+'」を付けました')});return}
   if(t.dataset.cat){e.preventDefault();ask('「'+x.n+'」の分類を変える',catInput(x.c),d=>{const v=clean(d.querySelector('input').value);if(!v)return false;if(v!==x.c)setIcons([{n:x.n,c:v}],'分類を「'+v+'」にしました')});return}
 });
@@ -169,6 +190,28 @@ if(MODE==='app'){
         setIcons(D.filter(x=>x.l.includes(r)).map(x=>({n:x.n,l:[...new Set(x.l.map(l=>l===r?nv:l))]})),'ラベル名を「'+nv+'」に変えました')}
       if(dl){if(!confirm('ラベル「'+dl+'」を全部のアイコンから外します。よろしいですか？'))return;$('#dlg').close();
         setIcons(D.filter(x=>x.l.includes(dl)).map(x=>({n:x.n,l:x.l.filter(l=>l!==dl)})),'ラベル「'+dl+'」を消しました')}}};
+  // つかんで動かす（ドラッグ＆ドロップ）。「台帳の順」のときだけ。別の分類（ラベル）の所に置くと、その分類（ラベル）になる
+  let dragN=null;const unmark=()=>document.querySelectorAll('.before,.drop,.dragging').forEach(z=>z.classList.remove('before','drop','dragging'));
+  document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.c[draggable]');if(!c)return;dragN=c.dataset.n;c.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragN)});
+  document.addEventListener('dragend',()=>{dragN=null;unmark()});
+  const zone=e=>e.target.closest('.w')||(e.target.closest('h2')&&e.target.closest('h2').nextElementSibling);
+  document.addEventListener('dragover',e=>{if(!dragN)return;const w=zone(e);if(!w)return;e.preventDefault();
+    document.querySelectorAll('.before,.drop').forEach(z=>z.classList.remove('before','drop'));
+    const c=e.target.closest('.c');if(c&&c.dataset.n!==dragN)c.classList.add('before');else if(!c)w.classList.add('drop')});
+  document.addEventListener('drop',async e=>{if(!dragN)return;const w=zone(e);if(!w)return;e.preventDefault();
+    const n=dragN,x=byName(n),c=e.target.closest('.c'),g=w.dataset.g;dragN=null;unmark();
+    if(c&&c.dataset.n===n)return;
+    const body={n};
+    if(c)body.before=c.dataset.n;else{const xs=[...w.querySelectorAll('.c')].map(z=>z.dataset.n).filter(z=>z!==n);if(xs.length)body.after=xs[xs.length-1]}
+    let note='';
+    if(st.grp==='c'&&g&&g!==x.c){body.c=g;note='・分類を「'+g+'」にしました'}
+    if(st.grp==='l'&&g&&g!=='（ラベルなし）'&&!x.l.includes(g)){body.l=[...x.l,g];note='・ラベル「'+g+'」を付けました'}
+    try{const j=await api('move',body);D=j.icons;render();msg('「'+n+'」を動かしました'+note)}catch(er){alert('動かせませんでした：'+er.message)}});
+  // 削除したアイコン（元に戻す）
+  $('#bTrash').onclick=async()=>{let j;try{j=await api('trash')}catch(er){alert(er.message);return}
+    ask('削除したアイコン',j.list.length?'<p style="font-size:12px;color:#666">「元に戻す」で、一覧のいちばん後ろに戻ります。</p>'+j.list.map(t=>'<div class="tr"><img src="/削除/'+encodeURIComponent(t.n)+'.png"><span>'+E(t.n)+'<br><small>'+E(t.when)+' に削除</small></span><button class="btn main" data-back="'+E(t.n)+'">元に戻す</button></div>').join(''):'<p>削除したアイコンはありません。</p>',()=>{});
+    $('#dB').onclick=async e=>{const n=e.target.dataset.back;if(!n)return;
+      try{const r=await api('restore',{n});D=r.icons;render();$('#dlg').close();msg('「'+n+'」を元に戻しました')}catch(er){alert('戻せませんでした：'+er.message)}}};
   $('#bPub').onclick=async()=>{if(!confirm('今のラベル・分類を GitHub の公開ページに反映します。よろしいですか？\n（反映まで1分ほどかかります）'))return;
     const b=$('#bPub');b.disabled=true;b.textContent='公開しています…';
     try{const j=await api('publish');msg(j.message);alert(j.message)}catch(e){alert('公開できませんでした：'+e.message)}
