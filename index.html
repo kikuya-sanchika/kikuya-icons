@@ -1,96 +1,111 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>アイコン集</title><style>
 *{box-sizing:border-box}
-body{font-family:'Yu Gothic UI','Yu Gothic','Hiragino Sans',sans-serif;background:#F1F3F4;margin:0;color:#222}
-header{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 4px #0002;padding:12px 20px}
-h1{font-size:20px;margin:0 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-h1 small{font-size:12px;color:#666;font-weight:normal}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
-.bar input[type=search]{padding:7px 10px;border:1px solid #ccc;border-radius:8px;width:240px;font-size:14px}
-select,.btn{padding:6px 10px;border:1px solid #ccc;border-radius:8px;background:#fff;font-size:13px;cursor:pointer;font-family:inherit}
-.btn.main{background:#1a73e8;color:#fff;border-color:#1a73e8}.btn.ok{background:#188038;color:#fff;border-color:#188038}
-.btn.warn{background:#d93025;color:#fff;border-color:#d93025}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{padding:3px 10px;border-radius:14px;background:#e8eaed;font-size:12px;cursor:pointer;user-select:none;border:1px solid transparent}
+html,body{height:100%}
+body{font-family:'Yu Gothic UI','Yu Gothic','Hiragino Sans',sans-serif;background:#F1F3F4;margin:0;color:#222;display:flex;flex-direction:column;font-size:14px}
+header{background:#fff;box-shadow:0 1px 4px #0002;padding:10px 16px;z-index:5}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h1{font-size:18px;margin:0 6px 0 0}
+#count{font-size:12px;color:#666;margin-right:6px}
+input[type=search]{padding:7px 10px;border:1px solid #ccc;border-radius:8px;width:220px;font-size:14px;font-family:inherit}
+select,.btn{padding:6px 10px;border:1px solid #ccc;border-radius:8px;background:#fff;font-size:13px;cursor:pointer;font-family:inherit;color:#222}
+.btn:hover{background:#f1f3f4}.btn.main{background:#1a73e8;color:#fff;border-color:#1a73e8}.btn.main:hover{background:#1765cc}
+.btn.warn{color:#d93025;border-color:#f3b8b3}.btn.warn:hover{background:#fce8e6}
+.sp{flex:1}
+.seg{display:inline-flex;border:1px solid #ccc;border-radius:8px;overflow:hidden}.seg button{border:0;padding:6px 10px;background:#fff;cursor:pointer;font-family:inherit;font-size:13px}
+.seg button.on{background:#1a73e8;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.chip{padding:3px 10px;border-radius:14px;background:#e8eaed;font-size:12px;cursor:pointer;user-select:none}
 .chip.on{background:#1a73e8;color:#fff}.chip b{font-weight:normal;opacity:.7;margin-left:3px}
-.lab{font-size:12px;color:#555;margin-right:2px}
-main{padding:8px 20px 60px}
-h2{font-size:16px;padding-top:4px;padding-bottom:4px;border-left:6px solid #1a73e8;padding-left:8px;margin:24px 0 10px}
-.w{display:flex;flex-wrap:wrap;gap:16px}
-.c{background:#fff;border-radius:12px;padding:12px;width:210px;box-shadow:0 1px 3px #0002;position:relative}
-.c.sel{outline:3px solid #1a73e8}
-.c>img{width:150px;height:150px;border-radius:50%;display:block;margin:0 auto;cursor:zoom-in}
-.m{position:absolute;top:8px;left:8px;background:#d93025;color:#fff;font-size:11px;padding:1px 7px;border-radius:10px}
-.ck{position:absolute;top:8px;right:8px;width:20px;height:20px;display:none}
-body.selmode .ck{display:block}
-.s{display:flex;align-items:center;gap:8px;margin-top:8px}.s img{width:30px;height:30px;border-radius:50%}
-.s b{font-size:13px;word-break:break-all}
-.d{font-size:12px;margin-top:6px;color:#333}.u{font-size:11px;color:#1a73e8;margin-top:4px}
-.cat{font-size:11px;color:#666;margin-top:6px}
-.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.tag{background:#fef7e0;border:1px solid #f9ab00;color:#7a4f00;font-size:11px;padding:1px 8px;border-radius:10px}
-.tag i{font-style:normal;margin-left:4px;cursor:pointer;color:#c00}
-.add{font-size:11px;padding:1px 8px;border-radius:10px;border:1px dashed #999;cursor:pointer;background:#fff}
-.cb{margin-top:8px;display:flex;flex-direction:column;gap:4px}
-.cb button{padding:6px;border:0;border-radius:8px;background:#1a73e8;color:#fff;font-size:12px;cursor:pointer}
-.cb button.g{background:#5f6368}.cb button.ok{background:#188038}
+.lab{font-size:12px;color:#555}
+.body{flex:1;display:flex;min-height:0}
+main{flex:1;overflow:auto;padding:4px 16px 60px}
+aside{width:340px;flex:none;background:#fff;border-left:1px solid #ddd;overflow:auto;padding:14px 16px 40px}
+h2{font-size:15px;border-left:5px solid #1a73e8;padding:3px 8px;margin:18px 0 8px;user-select:none}
+.w{display:flex;flex-wrap:wrap;gap:10px;min-height:40px;border-radius:10px;padding:2px}
+.c{background:#fff;border-radius:10px;padding:8px 6px 6px;width:112px;box-shadow:0 1px 2px #0002;position:relative;cursor:pointer;user-select:none;border:2px solid transparent}
+.c:hover{box-shadow:0 2px 6px #0003}
+.c>img{width:80px;height:80px;border-radius:50%;display:block;margin:0 auto;pointer-events:none}
+.nm{font-size:11px;text-align:center;margin-top:5px;word-break:break-all;line-height:1.3}
+.big .c{width:190px}.big .c>img{width:150px;height:150px}.big .nm{font-size:13px}
+.dd{display:none;font-size:11px;color:#444;margin-top:4px}.big .dd{display:block}
+.ct{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;justify-content:center}
+.ct span{background:#fef7e0;border:1px solid #f9ab00;color:#7a4f00;font-size:10px;padding:0 6px;border-radius:8px}
+.m{position:absolute;top:5px;right:5px;background:#d93025;color:#fff;font-size:10px;padding:0 6px;border-radius:8px}
+.chk{position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;border:2px solid #bbb;background:#fff;display:none;align-items:center;justify-content:center;font-size:13px;color:#fff;z-index:2}
+.c:hover .chk,.c.sel .chk,body.anysel .chk{display:flex}
+.c.sel{border-color:#1a73e8;background:#e8f0fe}.c.sel .chk{background:#1a73e8;border-color:#1a73e8}
+.c[draggable=true]{cursor:grab}.c.dragging{opacity:.35}
+.c.before{box-shadow:-5px 0 0 #1a73e8}
+.w.drop{outline:3px dashed #1a73e8;outline-offset:3px}
+h2.drop{background:#e8f0fe}
+aside h3{font-size:14px;margin:16px 0 6px;color:#444}
+aside h3:first-child{margin-top:0}
+.pv{text-align:center}.pv img{width:180px;height:180px;border-radius:50%;cursor:zoom-in}
+.pn{font-weight:bold;font-size:15px;margin-top:6px;word-break:break-all}
+.pd{font-size:12px;color:#333;margin-top:6px}.pu{font-size:12px;color:#1a73e8;margin-top:4px}
+.thumbs{display:flex;flex-wrap:wrap;gap:4px}.thumbs img{width:40px;height:40px;border-radius:50%}
+.pb{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.pb button{padding:8px;border:0;border-radius:8px;background:#1a73e8;color:#fff;font-size:13px;cursor:pointer;font-family:inherit}
+.pb button.g{background:#5f6368}.pb button.ok{background:#188038}
+.lt{display:flex;flex-wrap:wrap;gap:6px}
+.lt .t{padding:4px 10px;border-radius:14px;border:1px solid #ccc;background:#fff;font-size:12px;cursor:pointer;user-select:none}
+.lt .t:hover{border-color:#1a73e8}
+.lt .t.all{background:#f9ab00;border-color:#f9ab00;color:#fff}.lt .t.some{background:#fef7e0;border-color:#f9ab00;color:#7a4f00}
+.lt .t i{font-style:normal;margin-right:3px}
+.row{display:flex;gap:6px;margin-top:8px}.row input,.row select{flex:1;padding:7px 8px;border:1px solid #ccc;border-radius:8px;font-size:13px;font-family:inherit;min-width:0}
+.hint{font-size:12px;color:#555;line-height:1.7;background:#f8f9fa;border-radius:8px;padding:8px 10px}
+.lm{display:flex;align-items:center;gap:4px;margin:4px 0;font-size:13px}.lm span{flex:1;cursor:pointer}.lm span:hover{color:#1a73e8}
+.lm button{font-size:11px;padding:3px 6px}
 .note{background:#fff8e1;border:1px solid #f9ab00;padding:8px 12px;border-radius:8px;font-size:13px;margin:10px 0}
 #msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#323232;color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;display:none;z-index:20}
 #big{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:30}
 #big img{width:min(420px,80vw);height:min(420px,80vw);border-radius:50%;background:#fff}
 dialog{border:0;border-radius:12px;padding:20px;box-shadow:0 4px 20px #0005;max-width:460px;width:92vw}
 dialog h3{margin:0 0 10px;font-size:16px}
-dialog input{width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;font-size:14px;font-family:inherit}
-dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
-.lm{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:13px}.lm span{flex:1}
-.empty{color:#666;padding:30px;text-align:center}
-.c[draggable=true]{cursor:grab}.c.dragging{opacity:.35}
-.c.before{box-shadow:-6px 0 0 #1a73e8,0 1px 3px #0002}
-.w.drop{outline:3px dashed #1a73e8;outline-offset:6px;border-radius:12px}
-.w{min-height:60px}
-.tag[data-ed]{cursor:pointer}
-.delc{display:block;text-align:right;font-size:11px;color:#c00;cursor:pointer;margin-top:6px}
+dialog .row2{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 .tr{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}.tr img{width:40px;height:40px;border-radius:50%}.tr span{flex:1}
-.hint{font-size:12px;color:#666;margin-top:6px}
-</style></head><body class="public">
+.empty{color:#666;padding:30px;text-align:center}
+@media(max-width:800px){.body{flex-direction:column}aside{width:auto;border-left:0;border-top:1px solid #ddd;max-height:45vh}input[type=search]{width:100%}}
+</style></head><body>
 <header>
-  <h1>アイコン集 <small id="count"></small>
-  </h1>
-  <div class="bar">
-    <input type="search" id="q" placeholder="さがす（名前・説明・ラベル）">
-    <select id="fCat"><option value="">分類：すべて</option></select>
+  <div class="top">
+    <h1>アイコン集</h1><span id="count"></span>
+    <input type="search" id="q" placeholder="🔍 さがす（名前・説明・ラベル）">
+    <select id="fCat"></select>
     <select id="fMove"><option value="">動く／止まった：すべて</option><option value="g">動く絵があるもの</option><option value="p">止まった絵だけ</option></select>
     <select id="sort"><option value="o">並び：台帳の順</option><option value="new">並び：新しい順</option><option value="name">並び：名前順</option></select>
     <select id="grp"><option value="c">分けかた：分類ごと</option><option value="l">分けかた：ラベルごと</option><option value="">分けかた：分けない</option></select>
+    <span class="seg"><button id="vS" title="小さく並べる">小</button><button id="vL" title="大きく並べる">大</button></span>
     <button class="btn" id="bClear">条件をクリア</button>
+    <span class="sp"></span>
+    
   </div>
   <div class="chips" id="lchips"></div>
-  
-  <div class="bar" id="selbar" style="display:none">
-    <span class="lab"><b id="selN">0</b> 個えらんでいます</span>
-    <button class="btn" id="sAll">表示中を全部えらぶ</button>
-    <button class="btn" id="sNone">えらぶのをやめる</button>
-    <button class="btn main" id="sAdd">ラベルを付ける</button>
-    <button class="btn" id="sDel">ラベルを外す</button>
-    <button class="btn" id="sCat">分類を変える</button>
-  </div>
 </header>
+<div class="body">
 <main>
 
-<p style="font-size:13px">「URLをコピー」を押すと、画像のURLがコピーされます。Google Chat の Webhook の「アバターの URL」などに貼り付けて使います。「動く」の印があるアイコンは動く絵（GIF）もあります。</p>
 <div id="list"></div></main>
+<aside id="panel"></aside>
+</div>
 <div id="msg"></div><div id="big"><img alt=""></div>
-<dialog id="dlg"><h3 id="dT"></h3><div id="dB"></div><div class="row"><button class="btn" id="dNo">やめる</button><button class="btn main" id="dOk">OK</button></div></dialog>
+<dialog id="dlg"><h3 id="dT"></h3><div id="dB"></div><div class="row2"><button class="btn" id="dNo">閉じる</button><button class="btn main" id="dOk">OK</button></div></dialog>
 <script>
-const MODE="public";let D=[{"n":"A_グループとラベル","c":"図形","d":"3人＋ラベルの札（青）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/A_%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97%E3%81%A8%E3%83%A9%E3%83%99%E3%83%AB.png","l":[],"g":false,"o":0},{"n":"B_お知らせ","c":"図形","d":"メガホン（緑）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/B_%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B.png","l":[],"g":false,"o":1},{"n":"C_吹き出し","c":"図形","d":"吹き出しの中に3人（オレンジ）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/C_%E5%90%B9%E3%81%8D%E5%87%BA%E3%81%97.png","l":[],"g":false,"o":2},{"n":"D_イッコー顔","c":"イッコー","d":"頭（とさか込み）から胸まで（黄色の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/D_%E3%82%A4%E3%83%83%E3%82%B3%E3%83%BC%E9%A1%94.png","l":[],"g":false,"o":3},{"n":"E_イッコー大きく","c":"イッコー","d":"顔を大きく（水色の背景）。小さく表示しても見やすい","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/E_%E3%82%A4%E3%83%83%E3%82%B3%E3%83%BC%E5%A4%A7%E3%81%8D%E3%81%8F.png","l":[],"g":false,"o":4},{"n":"F_イッコー全身","c":"イッコー","d":"全身・親指を立てた姿（緑の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/F_%E3%82%A4%E3%83%83%E3%82%B3%E3%83%BC%E5%85%A8%E8%BA%AB.png","l":[],"g":false,"o":5},{"n":"G_ロボット炎","c":"ロボット","d":"炎と光をまとったロボット（濃い紫の背景）。にぎやか","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/G_%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E7%82%8E.png","l":[],"g":false,"o":6},{"n":"I_ロボットオレンジ","c":"ロボット","d":"オレンジ色の作業ロボット（水色の背景）。小さく表示しても見やすい","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/I_%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E3%82%AA%E3%83%AC%E3%83%B3%E3%82%B8.png","l":[],"g":false,"o":7},{"n":"J_ロボット紺","c":"ロボット","d":"紺とグレーのロボット（黄色の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/J_%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E7%B4%BA.png","l":[],"g":false,"o":8},{"n":"K_ブラックギャンダム","c":"ロボット","d":"入替申請アプリの相談キャラ「ブラックギャンダム」の頭と胸（水色の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/K_%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%82%AE%E3%83%A3%E3%83%B3%E3%83%80%E3%83%A0.png","l":[],"g":false,"o":9},{"n":"L_スタッフお団子メガネ","c":"スタッフ","d":"黒髪お団子・メガネ・ヘッドセットの女性スタッフ（青の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/L_%E3%82%B9%E3%82%BF%E3%83%83%E3%83%95%E3%81%8A%E5%9B%A3%E5%AD%90%E3%83%A1%E3%82%AC%E3%83%8D.png","l":[],"g":false,"o":10},{"n":"M_スタッフ茶髪メガネ","c":"スタッフ","d":"茶髪・赤メガネ・手帳を持った女性スタッフ（オレンジの背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/M_%E3%82%B9%E3%82%BF%E3%83%83%E3%83%95%E8%8C%B6%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D.png","l":[],"g":false,"o":11},{"n":"N_スタッフ男性","c":"スタッフ","d":"スーツ・タブレットを持った男性スタッフ（緑の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/N_%E3%82%B9%E3%82%BF%E3%83%83%E3%83%95%E7%94%B7%E6%80%A7.png","l":[],"g":false,"o":12},{"n":"O_スタッフ茶髪にぎやか","c":"スタッフ","d":"茶髪・赤メガネの女性スタッフ。書類やチェックが周りに飛ぶにぎやか版（黄色の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/O_%E3%82%B9%E3%82%BF%E3%83%83%E3%83%95%E8%8C%B6%E9%AB%AA%E3%81%AB%E3%81%8E%E3%82%84%E3%81%8B.png","l":[],"g":false,"o":13},{"n":"P_スタッフ男性メガネ","c":"スタッフ","d":"メガネ・スーツ・手帳を持った男性スタッフ（紫の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/P_%E3%82%B9%E3%82%BF%E3%83%83%E3%83%95%E7%94%B7%E6%80%A7%E3%83%A1%E3%82%AC%E3%83%8D.png","l":[],"g":false,"o":14},{"n":"Q_メカ少女赤髪ふたり","c":"メカキャラ","d":"赤髪ツインテール・赤メガネのメカ少女ふたり（ピンクの背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/Q_%E3%83%A1%E3%82%AB%E5%B0%91%E5%A5%B3%E8%B5%A4%E9%AB%AA%E3%81%B5%E3%81%9F%E3%82%8A.png","l":[],"g":false,"o":15},{"n":"R_メカ少女銀髪","c":"メカキャラ","d":"銀髪ツインテール・ピースサインのメカ少女（水色の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/R_%E3%83%A1%E3%82%AB%E5%B0%91%E5%A5%B3%E9%8A%80%E9%AB%AA.png","l":[],"g":false,"o":16},{"n":"S_メカ少女赤髪","c":"メカキャラ","d":"赤髪ツインテール・赤いアーマーのメカ少女（黄色の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/S_%E3%83%A1%E3%82%AB%E5%B0%91%E5%A5%B3%E8%B5%A4%E9%AB%AA.png","l":[],"g":false,"o":17},{"n":"T_メカ秘書紫髪メガネ","c":"メカキャラ","d":"紫がかった銀髪・赤メガネ・スーツのメカ秘書（紫の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/T_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E7%B4%AB%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D.png","l":[],"g":false,"o":18},{"n":"U_メカ秘書紫髪メガネ男性","c":"メカキャラ","d":"紫髪・メガネ・スーツの男性メカ秘書（青の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/U_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E7%B4%AB%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D%E7%94%B7%E6%80%A7.png","l":[],"g":false,"o":19},{"n":"V_メカ秘書緑髪メガネ","c":"メカキャラ","d":"緑髪・メガネ・背中に大砲のメカ秘書（緑の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/V_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E7%B7%91%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D.png","l":[],"g":false,"o":20},{"n":"W_メカ秘書緑髪メガネ男性","c":"メカキャラ","d":"緑髪・メガネ・背中に大砲の男性メカ秘書（オレンジの背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/W_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E7%B7%91%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D%E7%94%B7%E6%80%A7.png","l":[],"g":false,"o":21},{"n":"X_メカ秘書ふたりメガネ","c":"メカキャラ","d":"黒っぽい髪・メガネのメカ秘書ふたり（水色の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/X_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E3%81%B5%E3%81%9F%E3%82%8A%E3%83%A1%E3%82%AC%E3%83%8D.png","l":[],"g":false,"o":22},{"n":"Y_ロボット赤ドリル","c":"ロボット","d":"赤いロボット・ドリルとアームの作業型（黄色の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/Y_%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E8%B5%A4%E3%83%89%E3%83%AA%E3%83%AB.png","l":[],"g":false,"o":23},{"n":"Z_ロボット赤炎","c":"ロボット","d":"赤いロボット・炎の剣のとがった型（濃い紫の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/Z_%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E8%B5%A4%E7%82%8E.png","l":[],"g":false,"o":24},{"n":"AA_メカ少女赤髪ふたり顔","c":"顔アップ","d":"Q_メカ少女赤髪ふたり の顔のアップ（ピンクの背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AA_%E3%83%A1%E3%82%AB%E5%B0%91%E5%A5%B3%E8%B5%A4%E9%AB%AA%E3%81%B5%E3%81%9F%E3%82%8A%E9%A1%94.png","l":[],"g":false,"o":25},{"n":"AB_メカ少女銀髪顔","c":"顔アップ","d":"R_メカ少女銀髪 の顔のアップ（水色の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AB_%E3%83%A1%E3%82%AB%E5%B0%91%E5%A5%B3%E9%8A%80%E9%AB%AA%E9%A1%94.png","l":[],"g":false,"o":26},{"n":"AC_メカ少女赤髪顔","c":"顔アップ","d":"S_メカ少女赤髪 の顔のアップ（黄色の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AC_%E3%83%A1%E3%82%AB%E5%B0%91%E5%A5%B3%E8%B5%A4%E9%AB%AA%E9%A1%94.png","l":[],"g":false,"o":27},{"n":"AD_メカ秘書紫髪メガネ顔","c":"顔アップ","d":"T_メカ秘書紫髪メガネ の顔のアップ（紫の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AD_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E7%B4%AB%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D%E9%A1%94.png","l":[],"g":false,"o":28},{"n":"AE_メカ秘書紫髪メガネ男性顔","c":"顔アップ","d":"U_メカ秘書紫髪メガネ男性 の顔のアップ（青の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AE_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E7%B4%AB%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D%E7%94%B7%E6%80%A7%E9%A1%94.png","l":[],"g":false,"o":29},{"n":"AF_メカ秘書緑髪メガネ顔","c":"顔アップ","d":"V_メカ秘書緑髪メガネ の顔のアップ（緑の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AF_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E7%B7%91%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D%E9%A1%94.png","l":[],"g":false,"o":30},{"n":"AG_メカ秘書緑髪メガネ男性顔","c":"顔アップ","d":"W_メカ秘書緑髪メガネ男性 の顔のアップ（オレンジの背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AG_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E7%B7%91%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D%E7%94%B7%E6%80%A7%E9%A1%94.png","l":[],"g":false,"o":31},{"n":"AH_メカ秘書ふたりメガネ顔","c":"顔アップ","d":"X_メカ秘書ふたりメガネ の顔のアップ（水色の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AH_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E3%81%B5%E3%81%9F%E3%82%8A%E3%83%A1%E3%82%AC%E3%83%8D%E9%A1%94.png","l":[],"g":false,"o":32},{"n":"AI_ロボット赤ドリル顔","c":"顔アップ","d":"Y_ロボット赤ドリル の顔のアップ（黄色の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AI_%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E8%B5%A4%E3%83%89%E3%83%AA%E3%83%AB%E9%A1%94.png","l":[],"g":false,"o":33},{"n":"AJ_ロボット赤炎顔","c":"顔アップ","d":"Z_ロボット赤炎 の顔のアップ（濃い紫の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AJ_%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E8%B5%A4%E7%82%8E%E9%A1%94.png","l":[],"g":false,"o":34},{"n":"AK_通知_要対応","c":"通知の種類","d":"うすい赤の丸に三角と！。対応が必要な知らせ","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AK_%E9%80%9A%E7%9F%A5_%E8%A6%81%E5%AF%BE%E5%BF%9C.png","l":[],"g":false,"o":35},{"n":"AL_通知_連絡","c":"通知の種類","d":"うすい青の丸に吹き出し。依頼・連絡の知らせ","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AL_%E9%80%9A%E7%9F%A5_%E9%80%A3%E7%B5%A1.png","l":[],"g":false,"o":36},{"n":"AM_通知_シミュレーション","c":"通知の種類","d":"うすい紫の丸に台の並び。シミュレーションの知らせ","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AM_%E9%80%9A%E7%9F%A5_%E3%82%B7%E3%83%9F%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3.png","l":[],"g":false,"o":37},{"n":"AN_通知_完了","c":"通知の種類","d":"うすい緑の丸にチェック。完了・復旧の知らせ","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AN_%E9%80%9A%E7%9F%A5_%E5%AE%8C%E4%BA%86.png","l":[],"g":false,"o":38},{"n":"AO_通知_警告","c":"通知の種類","d":"赤い丸に白いベル。アプリ・パソコンの係の異常","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AO_%E9%80%9A%E7%9F%A5_%E8%AD%A6%E5%91%8A.png","l":[],"g":false,"o":39},{"n":"AP_セキュリティ更新","c":"お知らせ","d":"ヘッドセットの女性が盾・カギ・「年1回 セキュリティ更新」のカレンダーを指さす（青の背景）。年1回の更新のお知らせ用","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AP_%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%9B%B4%E6%96%B0.png","l":[],"g":false,"o":40},{"n":"AQ_セキュリティ更新顔","c":"顔アップ","d":"AP_セキュリティ更新 の女性の顔のアップ（青の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AQ_%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%9B%B4%E6%96%B0%E9%A1%94.png","l":[],"g":false,"o":41},{"n":"AR_ケイ","c":"キャラクター","d":"K-SYSTEM AIアシスタント「ケイ」（赤い制服・ヘッドセット・赤金の丸い枠）。動くGIFは同じ名前の.gif（まばたき・手を振る4コマ・1周3秒）。Webアプリ用の横並びは 画像\\Web用\\ケイ_4コマ横並び.png","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AR_%E3%82%B1%E3%82%A4.png","l":[],"g":true,"o":42},{"n":"AS_ケイ顔","c":"顔アップ","d":"AR_ケイ の顔のアップ。動くGIFは同じ名前の.gif","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AS_%E3%82%B1%E3%82%A4%E9%A1%94.png","l":[],"g":true,"o":43},{"n":"AT_ケーボ_挨拶","c":"K-SYSTEMキャラ","d":"K-SYSTEM マスコットロボット「ケーボ」の「挨拶」（手を振る）。動くGIFは同じ名前の.gif（ゆらゆら揺れる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AT_%E3%82%B1%E3%83%BC%E3%83%9C_%E6%8C%A8%E6%8B%B6.png","l":[],"g":true,"o":44},{"n":"AU_ケーボ_OK","c":"K-SYSTEMキャラ","d":"K-SYSTEM マスコットロボット「ケーボ」の「OK」（顔の画面にOK・両手で親指）。動くGIFは同じ名前の.gif（ふわっと大きくなる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AU_%E3%82%B1%E3%83%BC%E3%83%9C_OK.png","l":[],"g":true,"o":45},{"n":"AV_ケーボ_確認","c":"K-SYSTEMキャラ","d":"K-SYSTEM マスコットロボット「ケーボ」の「確認」（？マーク・人さし指）。動くGIFは同じ名前の.gif（ゆらゆら揺れる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AV_%E3%82%B1%E3%83%BC%E3%83%9C_%E7%A2%BA%E8%AA%8D.png","l":[],"g":true,"o":46},{"n":"AW_ケーボ_大当り","c":"K-SYSTEMキャラ","d":"K-SYSTEM マスコットロボット「ケーボ」の「大当り」（両手を上げて喜ぶ）。動くGIFは同じ名前の.gif（ぴょんと跳ねてキラキラ光る）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AW_%E3%82%B1%E3%83%BC%E3%83%9C_%E5%A4%A7%E5%BD%93%E3%82%8A.png","l":[],"g":true,"o":47},{"n":"AX_ケン_挨拶","c":"K-SYSTEMキャラ","d":"K-SYSTEM 管理オペレーター「ケン」の「挨拶」（手のひらを見せて挨拶）。動くGIFは同じ名前の.gif（ゆらゆら揺れる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AX_%E3%82%B1%E3%83%B3_%E6%8C%A8%E6%8B%B6.png","l":[],"g":true,"o":48},{"n":"AY_ケン_システム確認","c":"K-SYSTEMキャラ","d":"K-SYSTEM 管理オペレーター「ケン」の「システム確認」（タブレットを確認）。動くGIFは同じ名前の.gif（うなずく）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AY_%E3%82%B1%E3%83%B3_%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E7%A2%BA%E8%AA%8D.png","l":[],"g":true,"o":49},{"n":"AZ_ケン_OK","c":"K-SYSTEMキャラ","d":"K-SYSTEM 管理オペレーター「ケン」の「OK」（親指を立てる）。動くGIFは同じ名前の.gif（ぴょんと跳ねてキラキラ光る）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AZ_%E3%82%B1%E3%83%B3_OK.png","l":[],"g":true,"o":50},{"n":"BA_ケン_案内","c":"K-SYSTEMキャラ","d":"K-SYSTEM 管理オペレーター「ケン」の「案内」（手で案内する）。動くGIFは同じ名前の.gif（ゆらゆら揺れる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BA_%E3%82%B1%E3%83%B3_%E6%A1%88%E5%86%85.png","l":[],"g":true,"o":51},{"n":"BB_キララ_ピース","c":"K-SYSTEMキャラ","d":"K-SYSTEM サイバーナビゲーター「キララ」の「ピース」（ウインクでピース）。動くGIFは同じ名前の.gif（ぴょんと跳ねる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BB_%E3%82%AD%E3%83%A9%E3%83%A9_%E3%83%94%E3%83%BC%E3%82%B9.png","l":[],"g":true,"o":52},{"n":"BC_キララ_ナビ","c":"K-SYSTEMキャラ","d":"K-SYSTEM サイバーナビゲーター「キララ」の「ナビ」（指さして案内）。動くGIFは同じ名前の.gif（ゆらゆら揺れる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BC_%E3%82%AD%E3%83%A9%E3%83%A9_%E3%83%8A%E3%83%93.png","l":[],"g":true,"o":53},{"n":"BD_キララ_大当り","c":"K-SYSTEMキャラ","d":"K-SYSTEM サイバーナビゲーター「キララ」の「大当り」（笑顔でピースとガッツポーズ）。動くGIFは同じ名前の.gif（ぴょんと跳ねてキラキラ光る）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BD_%E3%82%AD%E3%83%A9%E3%83%A9_%E5%A4%A7%E5%BD%93%E3%82%8A.png","l":[],"g":true,"o":54},{"n":"BE_キララ_応援","c":"K-SYSTEMキャラ","d":"K-SYSTEM サイバーナビゲーター「キララ」の「応援」（手でハート）。動くGIFは同じ名前の.gif（ふわっと大きくなる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BE_%E3%82%AD%E3%83%A9%E3%83%A9_%E5%BF%9C%E6%8F%B4.png","l":[],"g":true,"o":55},{"n":"BF_ケイ_案内","c":"K-SYSTEMキャラ","d":"K-SYSTEM AIアシスタント「ケイ」の「案内」（手のひらで案内）。動くGIFは同じ名前の.gif（ゆらゆら揺れる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BF_%E3%82%B1%E3%82%A4_%E6%A1%88%E5%86%85.png","l":[],"g":true,"o":56},{"n":"BG_ケイ_データ確認","c":"K-SYSTEMキャラ","d":"K-SYSTEM AIアシスタント「ケイ」の「データ確認」（グラフの画面を確認）。動くGIFは同じ名前の.gif（うなずく）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BG_%E3%82%B1%E3%82%A4_%E3%83%87%E3%83%BC%E3%82%BF%E7%A2%BA%E8%AA%8D.png","l":[],"g":true,"o":57},{"n":"BH_ケイ_成功","c":"K-SYSTEMキャラ","d":"K-SYSTEM AIアシスタント「ケイ」の「成功」（笑顔で拍手）。動くGIFは同じ名前の.gif（ぴょんと跳ねてキラキラ光る）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BH_%E3%82%B1%E3%82%A4_%E6%88%90%E5%8A%9F.png","l":[],"g":true,"o":58},{"n":"BI_ケイ_了解","c":"K-SYSTEMキャラ","d":"K-SYSTEM AIアシスタント「ケイ」の「了解」（敬礼）。動くGIFは同じ名前の.gif（ふわっと大きくなる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BI_%E3%82%B1%E3%82%A4_%E4%BA%86%E8%A7%A3.png","l":[],"g":true,"o":59},{"n":"BJ_ケーボ_ポーズ切替","c":"K-SYSTEMキャラ","d":"K-SYSTEM マスコットロボット「ケーボ」。動くGIFは同じ名前の.gifで4ポーズを順番に見せる（1ポーズ0.9秒）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BJ_%E3%82%B1%E3%83%BC%E3%83%9C_%E3%83%9D%E3%83%BC%E3%82%BA%E5%88%87%E6%9B%BF.png","l":[],"g":true,"o":60},{"n":"BK_ケン_ポーズ切替","c":"K-SYSTEMキャラ","d":"K-SYSTEM 管理オペレーター「ケン」。動くGIFは同じ名前の.gifで4ポーズを順番に見せる（1ポーズ0.9秒）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BK_%E3%82%B1%E3%83%B3_%E3%83%9D%E3%83%BC%E3%82%BA%E5%88%87%E6%9B%BF.png","l":[],"g":true,"o":61},{"n":"BL_キララ_ポーズ切替","c":"K-SYSTEMキャラ","d":"K-SYSTEM サイバーナビゲーター「キララ」。動くGIFは同じ名前の.gifで4ポーズを順番に見せる（1ポーズ0.9秒）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BL_%E3%82%AD%E3%83%A9%E3%83%A9_%E3%83%9D%E3%83%BC%E3%82%BA%E5%88%87%E6%9B%BF.png","l":[],"g":true,"o":62},{"n":"BM_ケイ_ポーズ切替","c":"K-SYSTEMキャラ","d":"K-SYSTEM AIアシスタント「ケイ」。動くGIFは同じ名前の.gifで4ポーズを順番に見せる（1ポーズ0.9秒）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BM_%E3%82%B1%E3%82%A4_%E3%83%9D%E3%83%BC%E3%82%BA%E5%88%87%E6%9B%BF.png","l":[],"g":true,"o":63},{"n":"BN_ケーボ_待機","c":"K-SYSTEMキャラ","d":"K-SYSTEM マスコットロボット「ケーボ」の待機・基本（にっこり）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BN_%E3%82%B1%E3%83%BC%E3%83%9C_%E5%BE%85%E6%A9%9F.png","l":[],"g":false,"o":64},{"n":"BO_ケーボ_まばたき挨拶","c":"K-SYSTEMキャラ","d":"ケーボが目を細めて手を振る","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BO_%E3%82%B1%E3%83%BC%E3%83%9C_%E3%81%BE%E3%81%B0%E3%81%9F%E3%81%8D%E6%8C%A8%E6%8B%B6.png","l":[],"g":false,"o":65},{"n":"BP_ケーボ_喜び","c":"K-SYSTEMキャラ","d":"ケーボが両手を上げて大喜び（キラキラ）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BP_%E3%82%B1%E3%83%BC%E3%83%9C_%E5%96%9C%E3%81%B3.png","l":[],"g":false,"o":66},{"n":"BQ_ケーボ_4コマ","c":"K-SYSTEMキャラ","d":"ケーボの4コマ。動くGIFは同じ名前の.gif（待機→まばたき挨拶→喜び→戻り）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BQ_%E3%82%B1%E3%83%BC%E3%83%9C_4%E3%82%B3%E3%83%9E.png","l":[],"g":true,"o":67},{"n":"BR_ケイ_まばたき","c":"K-SYSTEMキャラ","d":"K-SYSTEM AIアシスタント「ケイ」が目を閉じてにっこり","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BR_%E3%82%B1%E3%82%A4_%E3%81%BE%E3%81%B0%E3%81%9F%E3%81%8D.png","l":[],"g":false,"o":68},{"n":"BS_ケイ_ウェーブ","c":"K-SYSTEMキャラ","d":"ケイが笑顔で手を振る（キラキラ）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BS_%E3%82%B1%E3%82%A4_%E3%82%A6%E3%82%A7%E3%83%BC%E3%83%96.png","l":[],"g":false,"o":69},{"n":"BT_ケイ_全身の絵","c":"K-SYSTEMキャラ","d":"キャラ紹介の絵のケイ（上半身・データの画面）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BT_%E3%82%B1%E3%82%A4_%E5%85%A8%E8%BA%AB%E3%81%AE%E7%B5%B5.png","l":[],"g":false,"o":70},{"n":"BU_ケーボ_全身の絵","c":"K-SYSTEMキャラ","d":"キャラ紹介の絵のケーボ（敬礼）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BU_%E3%82%B1%E3%83%BC%E3%83%9C_%E5%85%A8%E8%BA%AB%E3%81%AE%E7%B5%B5.png","l":[],"g":false,"o":71},{"n":"BV_ケン_全身の絵","c":"K-SYSTEMキャラ","d":"キャラ紹介の絵のケン（タブレットと親指）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BV_%E3%82%B1%E3%83%B3_%E5%85%A8%E8%BA%AB%E3%81%AE%E7%B5%B5.png","l":[],"g":false,"o":72},{"n":"BW_キララ_全身の絵","c":"K-SYSTEMキャラ","d":"キャラ紹介の絵のキララ（ピース）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BW_%E3%82%AD%E3%83%A9%E3%83%A9_%E5%85%A8%E8%BA%AB%E3%81%AE%E7%B5%B5.png","l":[],"g":false,"o":73},{"n":"BX_スタッフ_タブレット","c":"スタッフ","d":"茶髪ポニーテール・メガネ・紺のスーツでタブレットを持った女性スタッフ（水色の背景）。動くGIFは同じ名前の.gif（まばたき・ウインク・手を振る10秒）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BX_%E3%82%B9%E3%82%BF%E3%83%83%E3%83%95_%E3%82%BF%E3%83%96%E3%83%AC%E3%83%83%E3%83%88.png","l":[],"g":true,"o":74}];
+const MODE="public",APP=MODE==='app';let D=[{"n":"A_グループとラベル","c":"図形","d":"3人＋ラベルの札（青）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/A_%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97%E3%81%A8%E3%83%A9%E3%83%99%E3%83%AB.png","l":["マーク"],"g":false,"o":0},{"n":"B_お知らせ","c":"図形","d":"メガホン（緑）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/B_%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B.png","l":[],"g":false,"o":1},{"n":"C_吹き出し","c":"マーク","d":"吹き出しの中に3人（オレンジ）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/C_%E5%90%B9%E3%81%8D%E5%87%BA%E3%81%97.png","l":[],"g":false,"o":2},{"n":"D_イッコー顔","c":"イッコー","d":"頭（とさか込み）から胸まで（黄色の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/D_%E3%82%A4%E3%83%83%E3%82%B3%E3%83%BC%E9%A1%94.png","l":[],"g":false,"o":3},{"n":"E_イッコー大きく","c":"イッコー","d":"顔を大きく（水色の背景）。小さく表示しても見やすい","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/E_%E3%82%A4%E3%83%83%E3%82%B3%E3%83%BC%E5%A4%A7%E3%81%8D%E3%81%8F.png","l":[],"g":false,"o":4},{"n":"F_イッコー全身","c":"イッコー","d":"全身・親指を立てた姿（緑の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/F_%E3%82%A4%E3%83%83%E3%82%B3%E3%83%BC%E5%85%A8%E8%BA%AB.png","l":[],"g":false,"o":5},{"n":"G_ロボット炎","c":"ロボット","d":"炎と光をまとったロボット（濃い紫の背景）。にぎやか","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/G_%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E7%82%8E.png","l":[],"g":false,"o":6},{"n":"I_ロボットオレンジ","c":"ロボット","d":"オレンジ色の作業ロボット（水色の背景）。小さく表示しても見やすい","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/I_%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E3%82%AA%E3%83%AC%E3%83%B3%E3%82%B8.png","l":[],"g":false,"o":7},{"n":"J_ロボット紺","c":"ロボット","d":"紺とグレーのロボット（黄色の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/J_%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E7%B4%BA.png","l":[],"g":false,"o":8},{"n":"K_ブラックギャンダム","c":"ロボット","d":"入替申請アプリの相談キャラ「ブラックギャンダム」の頭と胸（水色の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/K_%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%82%AE%E3%83%A3%E3%83%B3%E3%83%80%E3%83%A0.png","l":[],"g":false,"o":9},{"n":"L_スタッフお団子メガネ","c":"スタッフ","d":"黒髪お団子・メガネ・ヘッドセットの女性スタッフ（青の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/L_%E3%82%B9%E3%82%BF%E3%83%83%E3%83%95%E3%81%8A%E5%9B%A3%E5%AD%90%E3%83%A1%E3%82%AC%E3%83%8D.png","l":[],"g":false,"o":10},{"n":"M_スタッフ茶髪メガネ","c":"スタッフ","d":"茶髪・赤メガネ・手帳を持った女性スタッフ（オレンジの背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/M_%E3%82%B9%E3%82%BF%E3%83%83%E3%83%95%E8%8C%B6%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D.png","l":[],"g":false,"o":11},{"n":"N_スタッフ男性","c":"スタッフ","d":"スーツ・タブレットを持った男性スタッフ（緑の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/N_%E3%82%B9%E3%82%BF%E3%83%83%E3%83%95%E7%94%B7%E6%80%A7.png","l":[],"g":false,"o":12},{"n":"O_スタッフ茶髪にぎやか","c":"スタッフ","d":"茶髪・赤メガネの女性スタッフ。書類やチェックが周りに飛ぶにぎやか版（黄色の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/O_%E3%82%B9%E3%82%BF%E3%83%83%E3%83%95%E8%8C%B6%E9%AB%AA%E3%81%AB%E3%81%8E%E3%82%84%E3%81%8B.png","l":[],"g":false,"o":13},{"n":"P_スタッフ男性メガネ","c":"スタッフ","d":"メガネ・スーツ・手帳を持った男性スタッフ（紫の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/P_%E3%82%B9%E3%82%BF%E3%83%83%E3%83%95%E7%94%B7%E6%80%A7%E3%83%A1%E3%82%AC%E3%83%8D.png","l":[],"g":false,"o":14},{"n":"Q_メカ少女赤髪ふたり","c":"メカキャラ","d":"赤髪ツインテール・赤メガネのメカ少女ふたり（ピンクの背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/Q_%E3%83%A1%E3%82%AB%E5%B0%91%E5%A5%B3%E8%B5%A4%E9%AB%AA%E3%81%B5%E3%81%9F%E3%82%8A.png","l":[],"g":false,"o":15},{"n":"R_メカ少女銀髪","c":"メカキャラ","d":"銀髪ツインテール・ピースサインのメカ少女（水色の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/R_%E3%83%A1%E3%82%AB%E5%B0%91%E5%A5%B3%E9%8A%80%E9%AB%AA.png","l":[],"g":false,"o":16},{"n":"S_メカ少女赤髪","c":"メカキャラ","d":"赤髪ツインテール・赤いアーマーのメカ少女（黄色の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/S_%E3%83%A1%E3%82%AB%E5%B0%91%E5%A5%B3%E8%B5%A4%E9%AB%AA.png","l":[],"g":false,"o":17},{"n":"T_メカ秘書紫髪メガネ","c":"メカキャラ","d":"紫がかった銀髪・赤メガネ・スーツのメカ秘書（紫の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/T_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E7%B4%AB%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D.png","l":[],"g":false,"o":18},{"n":"U_メカ秘書紫髪メガネ男性","c":"メカキャラ","d":"紫髪・メガネ・スーツの男性メカ秘書（青の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/U_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E7%B4%AB%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D%E7%94%B7%E6%80%A7.png","l":[],"g":false,"o":19},{"n":"V_メカ秘書緑髪メガネ","c":"メカキャラ","d":"緑髪・メガネ・背中に大砲のメカ秘書（緑の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/V_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E7%B7%91%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D.png","l":[],"g":false,"o":20},{"n":"W_メカ秘書緑髪メガネ男性","c":"メカキャラ","d":"緑髪・メガネ・背中に大砲の男性メカ秘書（オレンジの背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/W_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E7%B7%91%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D%E7%94%B7%E6%80%A7.png","l":[],"g":false,"o":21},{"n":"X_メカ秘書ふたりメガネ","c":"メカキャラ","d":"黒っぽい髪・メガネのメカ秘書ふたり（水色の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/X_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E3%81%B5%E3%81%9F%E3%82%8A%E3%83%A1%E3%82%AC%E3%83%8D.png","l":[],"g":false,"o":22},{"n":"Y_ロボット赤ドリル","c":"ロボット","d":"赤いロボット・ドリルとアームの作業型（黄色の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/Y_%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E8%B5%A4%E3%83%89%E3%83%AA%E3%83%AB.png","l":[],"g":false,"o":23},{"n":"Z_ロボット赤炎","c":"ロボット","d":"赤いロボット・炎の剣のとがった型（濃い紫の背景）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/Z_%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E8%B5%A4%E7%82%8E.png","l":[],"g":false,"o":24},{"n":"AA_メカ少女赤髪ふたり顔","c":"顔アップ","d":"Q_メカ少女赤髪ふたり の顔のアップ（ピンクの背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AA_%E3%83%A1%E3%82%AB%E5%B0%91%E5%A5%B3%E8%B5%A4%E9%AB%AA%E3%81%B5%E3%81%9F%E3%82%8A%E9%A1%94.png","l":[],"g":false,"o":25},{"n":"AB_メカ少女銀髪顔","c":"顔アップ","d":"R_メカ少女銀髪 の顔のアップ（水色の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AB_%E3%83%A1%E3%82%AB%E5%B0%91%E5%A5%B3%E9%8A%80%E9%AB%AA%E9%A1%94.png","l":[],"g":false,"o":26},{"n":"AC_メカ少女赤髪顔","c":"顔アップ","d":"S_メカ少女赤髪 の顔のアップ（黄色の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AC_%E3%83%A1%E3%82%AB%E5%B0%91%E5%A5%B3%E8%B5%A4%E9%AB%AA%E9%A1%94.png","l":[],"g":false,"o":27},{"n":"AD_メカ秘書紫髪メガネ顔","c":"顔アップ","d":"T_メカ秘書紫髪メガネ の顔のアップ（紫の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AD_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E7%B4%AB%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D%E9%A1%94.png","l":[],"g":false,"o":28},{"n":"AE_メカ秘書紫髪メガネ男性顔","c":"顔アップ","d":"U_メカ秘書紫髪メガネ男性 の顔のアップ（青の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AE_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E7%B4%AB%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D%E7%94%B7%E6%80%A7%E9%A1%94.png","l":[],"g":false,"o":29},{"n":"AF_メカ秘書緑髪メガネ顔","c":"顔アップ","d":"V_メカ秘書緑髪メガネ の顔のアップ（緑の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AF_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E7%B7%91%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D%E9%A1%94.png","l":[],"g":false,"o":30},{"n":"AG_メカ秘書緑髪メガネ男性顔","c":"顔アップ","d":"W_メカ秘書緑髪メガネ男性 の顔のアップ（オレンジの背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AG_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E7%B7%91%E9%AB%AA%E3%83%A1%E3%82%AC%E3%83%8D%E7%94%B7%E6%80%A7%E9%A1%94.png","l":[],"g":false,"o":31},{"n":"AH_メカ秘書ふたりメガネ顔","c":"顔アップ","d":"X_メカ秘書ふたりメガネ の顔のアップ（水色の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AH_%E3%83%A1%E3%82%AB%E7%A7%98%E6%9B%B8%E3%81%B5%E3%81%9F%E3%82%8A%E3%83%A1%E3%82%AC%E3%83%8D%E9%A1%94.png","l":[],"g":false,"o":32},{"n":"AI_ロボット赤ドリル顔","c":"顔アップ","d":"Y_ロボット赤ドリル の顔のアップ（黄色の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AI_%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E8%B5%A4%E3%83%89%E3%83%AA%E3%83%AB%E9%A1%94.png","l":[],"g":false,"o":33},{"n":"AJ_ロボット赤炎顔","c":"顔アップ","d":"Z_ロボット赤炎 の顔のアップ（濃い紫の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AJ_%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E8%B5%A4%E7%82%8E%E9%A1%94.png","l":[],"g":false,"o":34},{"n":"AL_通知_連絡","c":"図形","d":"うすい青の丸に吹き出し。依頼・連絡の知らせ","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AL_%E9%80%9A%E7%9F%A5_%E9%80%A3%E7%B5%A1.png","l":[],"g":false,"o":35},{"n":"AM_通知_シミュレーション","c":"図形","d":"うすい紫の丸に台の並び。シミュレーションの知らせ","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AM_%E9%80%9A%E7%9F%A5_%E3%82%B7%E3%83%9F%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3.png","l":[],"g":false,"o":36},{"n":"AN_通知_完了","c":"図形","d":"うすい緑の丸にチェック。完了・復旧の知らせ","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AN_%E9%80%9A%E7%9F%A5_%E5%AE%8C%E4%BA%86.png","l":[],"g":false,"o":37},{"n":"AO_通知_警告","c":"図形","d":"赤い丸に白いベル。アプリ・パソコンの係の異常","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AO_%E9%80%9A%E7%9F%A5_%E8%AD%A6%E5%91%8A.png","l":[],"g":false,"o":38},{"n":"AK_通知_要対応","c":"図形","d":"うすい赤の丸に三角と！。対応が必要な知らせ","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AK_%E9%80%9A%E7%9F%A5_%E8%A6%81%E5%AF%BE%E5%BF%9C.png","l":[],"g":false,"o":39},{"n":"AP_セキュリティ更新","c":"お知らせ","d":"ヘッドセットの女性が盾・カギ・「年1回 セキュリティ更新」のカレンダーを指さす（青の背景）。年1回の更新のお知らせ用","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AP_%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%9B%B4%E6%96%B0.png","l":[],"g":false,"o":40},{"n":"AQ_セキュリティ更新顔","c":"顔アップ","d":"AP_セキュリティ更新 の女性の顔のアップ（青の背景）。小さく表示しても顔がよくわかる","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AQ_%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%9B%B4%E6%96%B0%E9%A1%94.png","l":[],"g":false,"o":41},{"n":"AR_ケイ","c":"キャラクター","d":"K-SYSTEM AIアシスタント「ケイ」（赤い制服・ヘッドセット・赤金の丸い枠）。動くGIFは同じ名前の.gif（まばたき・手を振る4コマ・1周3秒）。Webアプリ用の横並びは 画像\\Web用\\ケイ_4コマ横並び.png","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AR_%E3%82%B1%E3%82%A4.png","l":[],"g":true,"o":42},{"n":"AS_ケイ顔","c":"顔アップ","d":"AR_ケイ の顔のアップ。動くGIFは同じ名前の.gif","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AS_%E3%82%B1%E3%82%A4%E9%A1%94.png","l":[],"g":true,"o":43},{"n":"AT_ケーボ_挨拶","c":"K-SYSTEMキャラ","d":"K-SYSTEM マスコットロボット「ケーボ」の「挨拶」（手を振る）。動くGIFは同じ名前の.gif（ゆらゆら揺れる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AT_%E3%82%B1%E3%83%BC%E3%83%9C_%E6%8C%A8%E6%8B%B6.png","l":[],"g":true,"o":44},{"n":"AU_ケーボ_OK","c":"K-SYSTEMキャラ","d":"K-SYSTEM マスコットロボット「ケーボ」の「OK」（顔の画面にOK・両手で親指）。動くGIFは同じ名前の.gif（ふわっと大きくなる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AU_%E3%82%B1%E3%83%BC%E3%83%9C_OK.png","l":[],"g":true,"o":45},{"n":"AV_ケーボ_確認","c":"K-SYSTEMキャラ","d":"K-SYSTEM マスコットロボット「ケーボ」の「確認」（？マーク・人さし指）。動くGIFは同じ名前の.gif（ゆらゆら揺れる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AV_%E3%82%B1%E3%83%BC%E3%83%9C_%E7%A2%BA%E8%AA%8D.png","l":[],"g":true,"o":46},{"n":"AW_ケーボ_大当り","c":"K-SYSTEMキャラ","d":"K-SYSTEM マスコットロボット「ケーボ」の「大当り」（両手を上げて喜ぶ）。動くGIFは同じ名前の.gif（ぴょんと跳ねてキラキラ光る）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AW_%E3%82%B1%E3%83%BC%E3%83%9C_%E5%A4%A7%E5%BD%93%E3%82%8A.png","l":[],"g":true,"o":47},{"n":"AX_ケン_挨拶","c":"K-SYSTEMキャラ","d":"K-SYSTEM 管理オペレーター「ケン」の「挨拶」（手のひらを見せて挨拶）。動くGIFは同じ名前の.gif（ゆらゆら揺れる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AX_%E3%82%B1%E3%83%B3_%E6%8C%A8%E6%8B%B6.png","l":[],"g":true,"o":48},{"n":"AY_ケン_システム確認","c":"K-SYSTEMキャラ","d":"K-SYSTEM 管理オペレーター「ケン」の「システム確認」（タブレットを確認）。動くGIFは同じ名前の.gif（うなずく）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AY_%E3%82%B1%E3%83%B3_%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E7%A2%BA%E8%AA%8D.png","l":[],"g":true,"o":49},{"n":"AZ_ケン_OK","c":"K-SYSTEMキャラ","d":"K-SYSTEM 管理オペレーター「ケン」の「OK」（親指を立てる）。動くGIFは同じ名前の.gif（ぴょんと跳ねてキラキラ光る）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/AZ_%E3%82%B1%E3%83%B3_OK.png","l":[],"g":true,"o":50},{"n":"BA_ケン_案内","c":"K-SYSTEMキャラ","d":"K-SYSTEM 管理オペレーター「ケン」の「案内」（手で案内する）。動くGIFは同じ名前の.gif（ゆらゆら揺れる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BA_%E3%82%B1%E3%83%B3_%E6%A1%88%E5%86%85.png","l":[],"g":true,"o":51},{"n":"BB_キララ_ピース","c":"K-SYSTEMキャラ","d":"K-SYSTEM サイバーナビゲーター「キララ」の「ピース」（ウインクでピース）。動くGIFは同じ名前の.gif（ぴょんと跳ねる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BB_%E3%82%AD%E3%83%A9%E3%83%A9_%E3%83%94%E3%83%BC%E3%82%B9.png","l":[],"g":true,"o":52},{"n":"BC_キララ_ナビ","c":"K-SYSTEMキャラ","d":"K-SYSTEM サイバーナビゲーター「キララ」の「ナビ」（指さして案内）。動くGIFは同じ名前の.gif（ゆらゆら揺れる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BC_%E3%82%AD%E3%83%A9%E3%83%A9_%E3%83%8A%E3%83%93.png","l":[],"g":true,"o":53},{"n":"BD_キララ_大当り","c":"K-SYSTEMキャラ","d":"K-SYSTEM サイバーナビゲーター「キララ」の「大当り」（笑顔でピースとガッツポーズ）。動くGIFは同じ名前の.gif（ぴょんと跳ねてキラキラ光る）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BD_%E3%82%AD%E3%83%A9%E3%83%A9_%E5%A4%A7%E5%BD%93%E3%82%8A.png","l":[],"g":true,"o":54},{"n":"BE_キララ_応援","c":"K-SYSTEMキャラ","d":"K-SYSTEM サイバーナビゲーター「キララ」の「応援」（手でハート）。動くGIFは同じ名前の.gif（ふわっと大きくなる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BE_%E3%82%AD%E3%83%A9%E3%83%A9_%E5%BF%9C%E6%8F%B4.png","l":[],"g":true,"o":55},{"n":"BF_ケイ_案内","c":"K-SYSTEMキャラ","d":"K-SYSTEM AIアシスタント「ケイ」の「案内」（手のひらで案内）。動くGIFは同じ名前の.gif（ゆらゆら揺れる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BF_%E3%82%B1%E3%82%A4_%E6%A1%88%E5%86%85.png","l":[],"g":true,"o":56},{"n":"BG_ケイ_データ確認","c":"K-SYSTEMキャラ","d":"K-SYSTEM AIアシスタント「ケイ」の「データ確認」（グラフの画面を確認）。動くGIFは同じ名前の.gif（うなずく）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BG_%E3%82%B1%E3%82%A4_%E3%83%87%E3%83%BC%E3%82%BF%E7%A2%BA%E8%AA%8D.png","l":[],"g":true,"o":57},{"n":"BH_ケイ_成功","c":"K-SYSTEMキャラ","d":"K-SYSTEM AIアシスタント「ケイ」の「成功」（笑顔で拍手）。動くGIFは同じ名前の.gif（ぴょんと跳ねてキラキラ光る）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BH_%E3%82%B1%E3%82%A4_%E6%88%90%E5%8A%9F.png","l":[],"g":true,"o":58},{"n":"BI_ケイ_了解","c":"K-SYSTEMキャラ","d":"K-SYSTEM AIアシスタント「ケイ」の「了解」（敬礼）。動くGIFは同じ名前の.gif（ふわっと大きくなる）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BI_%E3%82%B1%E3%82%A4_%E4%BA%86%E8%A7%A3.png","l":[],"g":true,"o":59},{"n":"BJ_ケーボ_ポーズ切替","c":"K-SYSTEMキャラ","d":"K-SYSTEM マスコットロボット「ケーボ」。動くGIFは同じ名前の.gifで4ポーズを順番に見せる（1ポーズ0.9秒）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BJ_%E3%82%B1%E3%83%BC%E3%83%9C_%E3%83%9D%E3%83%BC%E3%82%BA%E5%88%87%E6%9B%BF.png","l":[],"g":true,"o":60},{"n":"BK_ケン_ポーズ切替","c":"K-SYSTEMキャラ","d":"K-SYSTEM 管理オペレーター「ケン」。動くGIFは同じ名前の.gifで4ポーズを順番に見せる（1ポーズ0.9秒）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BK_%E3%82%B1%E3%83%B3_%E3%83%9D%E3%83%BC%E3%82%BA%E5%88%87%E6%9B%BF.png","l":[],"g":true,"o":61},{"n":"BL_キララ_ポーズ切替","c":"K-SYSTEMキャラ","d":"K-SYSTEM サイバーナビゲーター「キララ」。動くGIFは同じ名前の.gifで4ポーズを順番に見せる（1ポーズ0.9秒）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BL_%E3%82%AD%E3%83%A9%E3%83%A9_%E3%83%9D%E3%83%BC%E3%82%BA%E5%88%87%E6%9B%BF.png","l":[],"g":true,"o":62},{"n":"BM_ケイ_ポーズ切替","c":"K-SYSTEMキャラ","d":"K-SYSTEM AIアシスタント「ケイ」。動くGIFは同じ名前の.gifで4ポーズを順番に見せる（1ポーズ0.9秒）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BM_%E3%82%B1%E3%82%A4_%E3%83%9D%E3%83%BC%E3%82%BA%E5%88%87%E6%9B%BF.png","l":[],"g":true,"o":63},{"n":"BN_ケーボ_待機","c":"K-SYSTEMキャラ","d":"K-SYSTEM マスコットロボット「ケーボ」の待機・基本（にっこり）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BN_%E3%82%B1%E3%83%BC%E3%83%9C_%E5%BE%85%E6%A9%9F.png","l":[],"g":false,"o":64},{"n":"BO_ケーボ_まばたき挨拶","c":"K-SYSTEMキャラ","d":"ケーボが目を細めて手を振る","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BO_%E3%82%B1%E3%83%BC%E3%83%9C_%E3%81%BE%E3%81%B0%E3%81%9F%E3%81%8D%E6%8C%A8%E6%8B%B6.png","l":[],"g":false,"o":65},{"n":"BP_ケーボ_喜び","c":"K-SYSTEMキャラ","d":"ケーボが両手を上げて大喜び（キラキラ）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BP_%E3%82%B1%E3%83%BC%E3%83%9C_%E5%96%9C%E3%81%B3.png","l":[],"g":false,"o":66},{"n":"BQ_ケーボ_4コマ","c":"K-SYSTEMキャラ","d":"ケーボの4コマ。動くGIFは同じ名前の.gif（待機→まばたき挨拶→喜び→戻り）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BQ_%E3%82%B1%E3%83%BC%E3%83%9C_4%E3%82%B3%E3%83%9E.png","l":[],"g":true,"o":67},{"n":"BR_ケイ_まばたき","c":"K-SYSTEMキャラ","d":"K-SYSTEM AIアシスタント「ケイ」が目を閉じてにっこり","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BR_%E3%82%B1%E3%82%A4_%E3%81%BE%E3%81%B0%E3%81%9F%E3%81%8D.png","l":[],"g":false,"o":68},{"n":"BS_ケイ_ウェーブ","c":"K-SYSTEMキャラ","d":"ケイが笑顔で手を振る（キラキラ）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BS_%E3%82%B1%E3%82%A4_%E3%82%A6%E3%82%A7%E3%83%BC%E3%83%96.png","l":[],"g":false,"o":69},{"n":"BT_ケイ_全身の絵","c":"K-SYSTEMキャラ","d":"キャラ紹介の絵のケイ（上半身・データの画面）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BT_%E3%82%B1%E3%82%A4_%E5%85%A8%E8%BA%AB%E3%81%AE%E7%B5%B5.png","l":[],"g":false,"o":70},{"n":"BU_ケーボ_全身の絵","c":"K-SYSTEMキャラ","d":"キャラ紹介の絵のケーボ（敬礼）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BU_%E3%82%B1%E3%83%BC%E3%83%9C_%E5%85%A8%E8%BA%AB%E3%81%AE%E7%B5%B5.png","l":[],"g":false,"o":71},{"n":"BV_ケン_全身の絵","c":"K-SYSTEMキャラ","d":"キャラ紹介の絵のケン（タブレットと親指）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BV_%E3%82%B1%E3%83%B3_%E5%85%A8%E8%BA%AB%E3%81%AE%E7%B5%B5.png","l":[],"g":false,"o":72},{"n":"BW_キララ_全身の絵","c":"K-SYSTEMキャラ","d":"キャラ紹介の絵のキララ（ピース）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BW_%E3%82%AD%E3%83%A9%E3%83%A9_%E5%85%A8%E8%BA%AB%E3%81%AE%E7%B5%B5.png","l":[],"g":false,"o":73},{"n":"BX_スタッフ_タブレット","c":"スタッフ","d":"茶髪ポニーテール・メガネ・紺のスーツでタブレットを持った女性スタッフ（水色の背景）。動くGIFは同じ名前の.gif（まばたき・ウインク・手を振る10秒）","u":"","url":"https://raw.githubusercontent.com/kikuya-sanchika/kikuya-icons/main/%E7%94%BB%E5%83%8F/BX_%E3%82%B9%E3%82%BF%E3%83%83%E3%83%95_%E3%82%BF%E3%83%96%E3%83%AC%E3%83%83%E3%83%88.png","l":[],"g":true,"o":74}];
 const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const IMG=n=>'画像/'+encodeURIComponent(n);
-const st={q:'',cat:'',mv:'',sort:'o',grp:'c',labs:[],sel:new Set(),selmode:false};
-try{Object.assign(st,JSON.parse(localStorage.getItem('iconSt')||'{}'),{sel:new Set(),selmode:false})}catch(e){}
-const save=()=>{try{localStorage.setItem('iconSt',JSON.stringify({q:st.q,cat:st.cat,mv:st.mv,sort:st.sort,grp:st.grp,labs:st.labs}))}catch(e){}};
+const st={q:'',cat:'',mv:'',sort:'o',grp:'c',labs:[],size:'s'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('iconSt2')||'{}'))}catch(e){}
+let sel=new Set(),anchor=null,view=[];
+const save=()=>{try{localStorage.setItem('iconSt2',JSON.stringify(st))}catch(e){}};
 const msg=t=>{const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(msg.t);msg.t=setTimeout(()=>m.style.display='none',2500)};
 const allLabels=()=>{const m={};D.forEach(x=>x.l.forEach(l=>m[l]=(m[l]||0)+1));return Object.entries(m).sort((a,b)=>a[0].localeCompare(b[0],'ja'))};
 const allCats=()=>[...new Set(D.map(x=>x.c))];
+const byName=n=>D.find(x=>x.n===n);
+const clean=s=>String(s||'').replace(/[,;\r\n]/g,'、').trim();
+const selected=()=>D.filter(x=>sel.has(x.n));
+
 function filtered(){
   const q=st.q.trim().toLowerCase();
   let r=D.filter(x=>(!st.cat||x.c===st.cat)&&(!st.mv||(st.mv==='g'?x.g:!x.g))&&st.labs.every(l=>x.l.includes(l))
@@ -99,120 +114,174 @@ function filtered(){
   return r;
 }
 function card(x){
-  const big=IMG(x.n)+(x.g?'.gif':'.png');
-  let b='';
-  if(x.url){b=x.g?'<button data-u="'+E(x.url.replace(/\.png$/i,'.gif'))+'">動く絵のURLをコピー</button><button class="g" data-u="'+E(x.url)+'">止まった絵のURLをコピー</button>':'<button data-u="'+E(x.url)+'">URLをコピー</button>'}
-  else if(MODE!=='public')b='<div class="u" style="color:#c00">（公開していません）</div>';
-  const tags=x.l.map(l=>MODE==='app'?'<span class="tag" data-ed="'+E(l)+'" title="押すと名前を変えられます">'+E(l)+'<i data-rm="'+E(l)+'" title="外す">×</i></span>':'<span class="tag">'+E(l)+'</span>').join('');
-  const drag=MODE==='app'&&st.sort==='o'&&!st.selmode;
-  return '<div class="c'+(st.sel.has(x.n)?' sel':'')+'" data-n="'+E(x.n)+'"'+(drag?' draggable="true"':'')+'>'+(x.g?'<span class="m">動く</span>':'')+
-    '<input type="checkbox" class="ck"'+(st.sel.has(x.n)?' checked':'')+'><img src="'+big+'" loading="lazy" data-big="'+big+'">'+
-    '<div class="s"><img src="'+IMG(x.n)+'.png" loading="lazy"><b>'+E(x.n)+'</b></div><div class="d">'+E(x.d)+'</div>'+
-    (x.u?'<div class="u">使用：'+E(x.u)+'</div>':'')+
-    '<div class="cat">分類：'+E(x.c)+(MODE==='app'?' <a href="#" data-cat="1">変える</a>':'')+'</div>'+
-    '<div class="tags">'+tags+(MODE==='app'?'<span class="add" data-add="1">＋ラベル</span>':'')+'</div><div class="cb">'+b+'</div>'+
-    (MODE==='app'?'<span class="delc" data-del="1">このアイコンを削除</span>':'')+'</div>';
+  return '<div class="c'+(sel.has(x.n)?' sel':'')+'" data-n="'+E(x.n)+'"'+(APP&&st.sort==='o'?' draggable="true"':'')+' title="'+E(x.n+'\n'+x.d)+'">'+
+    '<span class="chk" data-chk="1">✓</span>'+(x.g?'<span class="m">動く</span>':'')+
+    '<img src="'+IMG(x.n)+(x.g?'.gif':'.png')+'" loading="lazy" alt="">'+
+    '<div class="nm">'+E(x.n)+'</div><div class="dd">'+E(x.d)+'</div>'+
+    (x.l.length?'<div class="ct">'+x.l.map(l=>'<span>'+E(l)+'</span>').join('')+'</div>':'')+'</div>';
 }
-function render(){
-  const cs=$('#fCat');cs.innerHTML='<option value="">分類：すべて</option>'+allCats().map(c=>'<option'+(c===st.cat?' selected':'')+'>'+E(c)+'</option>').join('');
+function renderTop(){
+  $('#fCat').innerHTML='<option value="">分類：すべて</option>'+allCats().map(c=>'<option'+(c===st.cat?' selected':'')+'>'+E(c)+'</option>').join('');
   if(st.cat&&!allCats().includes(st.cat))st.cat='';
   $('#q').value=st.q;$('#fMove').value=st.mv;$('#sort').value=st.sort;$('#grp').value=st.grp;
+  $('#vS').classList.toggle('on',st.size==='s');$('#vL').classList.toggle('on',st.size==='l');
   const al=allLabels();st.labs=st.labs.filter(l=>al.some(a=>a[0]===l));
-  $('#lchips').innerHTML=al.length?'<span class="lab">ラベル：</span>'+al.map(([l,n])=>'<span class="chip'+(st.labs.includes(l)?' on':'')+'" data-l="'+E(l)+'">'+E(l)+'<b>'+n+'</b></span>').join(''):(MODE==='app'?'<span class="lab">ラベルはまだありません。各アイコンの「＋ラベル」で付けられます。</span>':'');
-  const r=filtered();$('#count').textContent=r.length+' / '+D.length+' 個';
+  $('#lchips').innerHTML=al.length?'<span class="lab">ラベルでしぼる：</span>'+al.map(([l,n])=>'<span class="chip'+(st.labs.includes(l)?' on':'')+'" data-f="'+E(l)+'">'+E(l)+'<b>'+n+'</b></span>').join(''):'';
+}
+function render(){
+  renderTop();
+  const r=filtered();view=r.map(x=>x.n);
+  $('#count').textContent=r.length+' / '+D.length+' 個';
   let groups=[];
   if(st.grp==='c'){const m=new Map();r.forEach(x=>{if(!m.has(x.c))m.set(x.c,[]);m.get(x.c).push(x)});groups=[...m]}
   else if(st.grp==='l'){const m=new Map();r.forEach(x=>(x.l.length?x.l:['（ラベルなし）']).forEach(l=>{if(!m.has(l))m.set(l,[]);m.get(l).push(x)}));
     groups=[...m].sort((a,b)=>a[0]==='（ラベルなし）'?1:b[0]==='（ラベルなし）'?-1:a[0].localeCompare(b[0],'ja'))}
   else groups=[['',r]];
-  $('#list').innerHTML=r.length?groups.map(([g,xs])=>(g?'<h2>'+E(g)+'（'+xs.length+'）</h2>':'')+'<div class="w" data-g="'+E(g)+'">'+xs.map(card).join('')+'</div>').join(''):'<div class="empty">条件に合うアイコンがありません。</div>';
-  $('#selN')&&($('#selN').textContent=st.sel.size);save();
+  const L=$('#list');L.classList.toggle('big',st.size==='l');
+  L.innerHTML=r.length?groups.map(([g,xs])=>(g?'<h2 data-g="'+E(g)+'">'+E(g)+'（'+xs.length+'）</h2>':'')+'<div class="w" data-g="'+E(g)+'">'+xs.map(card).join('')+'</div>').join(''):'<div class="empty">条件に合うアイコンがありません。</div>';
+  [...sel].forEach(n=>{if(!byName(n))sel.delete(n)});
+  renderSel();save();
+}
+// 選び方が変わったときは、カードの色とパネルだけ変える（画像を読み直さない）
+function renderSel(){
+  document.querySelectorAll('.c').forEach(c=>c.classList.toggle('sel',sel.has(c.dataset.n)));
+  document.body.classList.toggle('anysel',sel.size>0);renderPanel();
+}
+function urlButtons(x){
+  if(!x.url)return MODE==='public'?'':'<div class="pu" style="color:#c00">（公開していません）</div>';
+  return x.g?'<button data-u="'+E(x.url.replace(/\.png$/i,'.gif'))+'">動く絵のURLをコピー</button><button class="g" data-u="'+E(x.url)+'">止まった絵のURLをコピー</button>':'<button data-u="'+E(x.url)+'">URLをコピー</button>';
+}
+function renderPanel(){
+  const P=$('#panel'),xs=selected();
+  if(!xs.length){
+    const al=allLabels();
+    P.innerHTML='<h3>使いかた</h3><div class="hint">'+
+      (APP?'・アイコンを<b>押す</b>と選べます<br>・<b>Ctrl</b>を押しながら、または左上の<b>○</b>を押すと、いくつも選べます<br>・<b>Shift</b>を押しながらで、間をまとめて選べます<br>・選ぶと、ここでラベルや分類をまとめて変えられます<br>・アイコンは<b>つかんで動かせます</b>（選んだものはまとめて動きます）。別の分類や見出しの上に置くと分類も変わります<br>・<b>Esc</b>で選ぶのをやめる、<b>Ctrl+A</b>で表示中を全部選ぶ'
+          :'・アイコンを押すと、ここに大きく出て、URLをコピーできます<br>・上の欄でさがしたり、しぼったりできます')+'</div>'+
+      '<h3>ラベル（'+al.length+'）</h3>'+(al.length?al.map(([l,n])=>'<div class="lm"><span data-f="'+E(l)+'" title="押すとこのラベルでしぼる">🏷 '+E(l)+'（'+n+'）</span>'+
+        (APP?'<button class="btn" data-ren="'+E(l)+'">名前</button><button class="btn warn" data-dell="'+E(l)+'">消す</button>':'')+'</div>').join(''):'<div class="lab">ラベルはまだありません。'+(APP?'アイコンを選ぶと付けられます。':'')+'</div>');
+    return;
+  }
+  let h='';
+  if(xs.length===1){const x=xs[0];
+    h+='<div class="pv"><img src="'+IMG(x.n)+(x.g?'.gif':'.png')+'" data-big="1" alt=""><div class="pn">'+E(x.n)+'</div></div>'+
+      '<div class="pd">'+E(x.d)+'</div>'+(x.u?'<div class="pu">使用：'+E(x.u)+'</div>':'')+'<div class="pd">分類：'+E(x.c)+'</div>'+
+      '<div class="pb">'+urlButtons(x)+'</div>';
+  }else{
+    h+='<h3>'+xs.length+' 個えらんでいます</h3><div class="thumbs">'+xs.slice(0,40).map(x=>'<img src="'+IMG(x.n)+'.png" title="'+E(x.n)+'">').join('')+(xs.length>40?' …':'')+'</div>';
+  }
+  if(APP){
+    const al=allLabels();
+    h+='<h3>ラベル <span class="lab">（押すと'+(xs.length>1?'選んだ全部に':'')+'付く／外れる）</span></h3><div class="lt">'+
+      (al.length?al.map(([l])=>{const k=xs.filter(x=>x.l.includes(l)).length,s=k===xs.length?'all':k?'some':'';
+        return '<span class="t '+s+'" data-tl="'+E(l)+'"><i>'+(s==='all'?'✓':s==='some'?'−':'＋')+'</i>'+E(l)+'</span>'}).join(''):'<span class="lab">まだラベルがありません。下で新しく作れます。</span>')+'</div>'+
+      '<div class="row"><input id="nl" placeholder="新しいラベル（例：通知用）"><button class="btn main" id="nlb">付ける</button></div>'+
+      '<h3>分類</h3><div class="row"><select id="cs">'+(xs.every(x=>x.c===xs[0].c)?'':'<option value="">（ばらばら）</option>')+
+        allCats().map(c=>'<option'+(xs.every(x=>x.c===c)?' selected':'')+'>'+E(c)+'</option>').join('')+'<option value="__new">＋ 新しい分類…</option></select></div>'+
+      '<h3>そのほか</h3><div class="row"><button class="btn" id="sx">選ぶのをやめる（Esc）</button><button class="btn warn" id="sd">🗑 削除</button></div>';
+  }else h+='<div class="row"><button class="btn" id="sx">閉じる</button></div>';
+  P.innerHTML=h;
+  const nl=$('#nl');nl&&(nl.onkeydown=e=>{if(e.key==='Enter')$('#nlb').click()});
 }
 async function api(p,body){
   const r=await fetch('/api/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});
   const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||r.statusText);return j;
 }
 async function setIcons(changes,okText){
-  try{const j=await api('save',{changes});D=j.icons;render();msg(okText||'台帳に保存しました')}catch(e){alert('保存できませんでした：'+e.message)}
+  if(!changes.length){msg('変わるものはありませんでした');return}
+  try{const j=await api('save',{changes});D=j.icons;render();msg(okText||'保存しました')}catch(e){alert('保存できませんでした：'+e.message)}
 }
-function ask(title,html,onOk){
-  const d=$('#dlg');$('#dT').textContent=title;$('#dB').innerHTML=html;d.showModal();
+function ask(title,html,onOk,okLabel){
+  const d=$('#dlg');$('#dT').textContent=title;$('#dB').innerHTML=html;$('#dOk').style.display=onOk?'':'none';$('#dOk').textContent=okLabel||'OK';d.showModal();
   const inp=d.querySelector('input');inp&&inp.focus();
-  $('#dOk').onclick=()=>{const v=onOk(d);if(v!==false)d.close()};$('#dNo').onclick=()=>d.close();
+  $('#dOk').onclick=()=>{const v=onOk&&onOk(d);if(v!==false)d.close()};$('#dNo').onclick=()=>d.close();
   inp&&(inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#dOk').click()}});
 }
-const labelInput=ph=>'<input id="li" list="ll" placeholder="'+ph+'"><datalist id="ll">'+allLabels().map(([l])=>'<option value="'+E(l)+'">').join('')+'</datalist><p style="font-size:12px;color:#666">新しいラベルはそのまま書けば作られます。カンマ（,）は使えません。</p>';
-const catInput=v=>'<input id="li" list="ll" value="'+E(v||'')+'"><datalist id="ll">'+allCats().map(c=>'<option value="'+E(c)+'">').join('')+'</datalist><p style="font-size:12px;color:#666">今ある分類から選ぶか、新しい分類名を書きます。</p>';
-const clean=s=>s.replace(/[,;\r\n]/g,'、').trim();
-const byName=n=>D.find(x=>x.n===n);
-
+function toggleLabel(l){
+  const xs=selected();if(!xs.length)return;const all=xs.every(x=>x.l.includes(l));
+  if(all)setIcons(xs.map(x=>({n:x.n,l:x.l.filter(y=>y!==l)})),(xs.length>1?xs.length+'個から':'')+'ラベル「'+l+'」を外しました');
+  else setIcons(xs.filter(x=>!x.l.includes(l)).map(x=>({n:x.n,l:[...x.l,l]})),(xs.length>1?xs.length+'個に':'')+'ラベル「'+l+'」を付けました');
+}
+function selectClick(n,e,forceAdd){
+  if(e.shiftKey&&anchor&&view.includes(anchor)){
+    const a=view.indexOf(anchor),b=view.indexOf(n);if(!(e.ctrlKey||e.metaKey))sel.clear();
+    view.slice(Math.min(a,b),Math.max(a,b)+1).forEach(k=>sel.add(k));
+  }else if(e.ctrlKey||e.metaKey||forceAdd){sel.has(n)?sel.delete(n):sel.add(n);anchor=n}
+  else{sel.clear();sel.add(n);anchor=n}
+  renderSel();
+}
 document.addEventListener('click',async e=>{
   const t=e.target;
   if(t.dataset.u){await navigator.clipboard.writeText(t.dataset.u);const o=t.textContent;t.textContent='コピーしました';t.classList.add('ok');setTimeout(()=>{t.textContent=o;t.classList.remove('ok')},1500);return}
-  if(t.dataset.big&&!st.selmode){const b=$('#big');b.querySelector('img').src=t.dataset.big;b.style.display='flex';return}
+  if(t.dataset.big){const b=$('#big');b.querySelector('img').src=t.src;b.style.display='flex';return}
   if(t.closest('#big')){$('#big').style.display='none';return}
-  if(t.dataset.l!==undefined&&t.classList.contains('chip')){const l=t.dataset.l;st.labs=st.labs.includes(l)?st.labs.filter(x=>x!==l):[...st.labs,l];render();return}
-  const c=t.closest('.c');if(!c)return;const x=byName(c.dataset.n);
-  if(st.selmode&&!t.dataset.u&&!t.dataset.add&&!t.dataset.rm&&!t.dataset.cat&&!t.dataset.ed&&!t.dataset.del){st.sel.has(x.n)?st.sel.delete(x.n):st.sel.add(x.n);render();return}
-  if(MODE!=='app')return;
-  if(t.dataset.rm){setIcons([{n:x.n,l:x.l.filter(l=>l!==t.dataset.rm)}],'ラベル「'+t.dataset.rm+'」を外しました');return}
-  if(t.dataset.ed){const old=t.dataset.ed;
-    ask('「'+x.n+'」のラベル「'+old+'」を変える','<input id="li" list="ll" value="'+E(old)+'"><datalist id="ll">'+allLabels().map(([l])=>'<option value="'+E(l)+'">').join('')+'</datalist>'+
-      '<label style="display:block;font-size:13px;margin-top:10px"><input type="checkbox" id="lAll" style="width:auto"> ほかのアイコンの「'+E(old)+'」もまとめて変える</label>',d=>{
-      const v=clean(d.querySelector('#li').value);if(!v)return false;if(v===old)return;
-      const tg=d.querySelector('#lAll').checked?D.filter(y=>y.l.includes(old)):[x];
-      setIcons(tg.map(y=>({n:y.n,l:[...new Set(y.l.map(l=>l===old?v:l))]})),'ラベルを「'+v+'」に変えました')});return}
-  if(t.dataset.del){
-    const warn=(x.u?'\n\n⚠ このアイコンは「'+x.u+'」で使われています。':'')+(x.url?'\n\n⚠ 公開を押すと、このアイコンのURLは使えなくなります（Chat のアイコンなどに使っていると表示されなくなります）。':'');
-    if(!confirm('「'+x.n+'」を削除しますか？\n「削除したアイコン」から元に戻せます。'+warn))return;
-    try{const j=await api('delete',{n:x.n});D=j.icons;st.sel.delete(x.n);render();msg('「'+x.n+'」を削除しました（元に戻せます）')}catch(er){alert('削除できませんでした：'+er.message)}return}
-  if(t.dataset.add){ask('「'+x.n+'」にラベルを付ける',labelInput('例：通知用、お気に入り、営業部'),d=>{const v=clean(d.querySelector('input').value);if(!v)return false;if(!x.l.includes(v))setIcons([{n:x.n,l:[...x.l,v]}],'ラベル「'+v+'」を付けました')});return}
-  if(t.dataset.cat){e.preventDefault();ask('「'+x.n+'」の分類を変える',catInput(x.c),d=>{const v=clean(d.querySelector('input').value);if(!v)return false;if(v!==x.c)setIcons([{n:x.n,c:v}],'分類を「'+v+'」にしました')});return}
+  const f=t.closest('[data-f]');if(f){const l=f.dataset.f;st.labs=st.labs.includes(l)?st.labs.filter(x=>x!==l):[...st.labs,l];render();return}
+  const c=t.closest('.c');if(c){selectClick(c.dataset.n,e,!!t.dataset.chk);return}
+  if(t.closest('main')&&!t.closest('a,button,input,select')&&sel.size){sel.clear();renderSel();return}
+  if(t.id==='sx'){sel.clear();renderSel();return}
+  if(!APP)return;
+  const tl=t.closest('[data-tl]');if(tl){toggleLabel(tl.dataset.tl);return}
+  if(t.id==='nlb'){const v=clean($('#nl').value);if(!v){$('#nl').focus();return}toggleLabelAdd(v);return}
+  if(t.id==='sd'){delSelected();return}
+  if(t.dataset.ren){const r=t.dataset.ren;ask('ラベル「'+r+'」の名前を変える','<div class="row"><input id="li" value="'+E(r)+'"></div><p class="lab">このラベルが付いている全部のアイコンで変わります。</p>',d=>{
+    const v=clean(d.querySelector('#li').value);if(!v)return false;if(v===r)return;
+    setIcons(D.filter(x=>x.l.includes(r)).map(x=>({n:x.n,l:[...new Set(x.l.map(l=>l===r?v:l))]})),'ラベル名を「'+v+'」に変えました')});return}
+  if(t.dataset.dell){const r=t.dataset.dell;if(!confirm('ラベル「'+r+'」を全部のアイコンから外します。よろしいですか？'))return;
+    setIcons(D.filter(x=>x.l.includes(r)).map(x=>({n:x.n,l:x.l.filter(l=>l!==r)})),'ラベル「'+r+'」を消しました');return}
+});
+function toggleLabelAdd(v){const xs=selected();setIcons(xs.filter(x=>!x.l.includes(v)).map(x=>({n:x.n,l:[...x.l,v]})),(xs.length>1?xs.length+'個に':'')+'ラベル「'+v+'」を付けました')}
+document.addEventListener('dblclick',e=>{const c=e.target.closest('.c');if(!c)return;const x=byName(c.dataset.n);const b=$('#big');b.querySelector('img').src=IMG(x.n)+(x.g?'.gif':'.png');b.style.display='flex'});
+document.addEventListener('change',e=>{
+  if(e.target.id!=='cs')return;let v=e.target.value;if(!v)return;
+  const xs=selected();
+  const go=v=>setIcons(xs.filter(x=>x.c!==v).map(x=>({n:x.n,c:v})),(xs.length>1?xs.length+'個の':'')+'分類を「'+v+'」にしました');
+  if(v==='__new'){ask('新しい分類','<div class="row"><input id="li" placeholder="分類の名前"></div>',d=>{const n=clean(d.querySelector('#li').value);if(!n)return false;go(n)});renderPanel();return}
+  go(v);
+});
+async function delSelected(){
+  const xs=selected();if(!xs.length)return;
+  const used=xs.filter(x=>x.u),pub=xs.filter(x=>x.url);
+  const warn=(used.length?'\n\n⚠ 使っている所が書いてあるもの：'+used.map(x=>x.n).join('、'):'')+(pub.length?'\n\n⚠ 公開を押すと、消したアイコンのURLは使えなくなります（Chat のアイコンなどに使っていると表示されなくなります）。':'');
+  if(!confirm((xs.length>1?xs.length+'個のアイコン':'「'+xs[0].n+'」')+'を削除しますか？\n「削除したアイコン」から元に戻せます。'+warn))return;
+  try{const j=await api('delete',{ns:xs.map(x=>x.n)});D=j.icons;sel.clear();render();msg(xs.length+'個削除しました（元に戻せます）')}catch(er){alert('削除できませんでした：'+er.message)}
+}
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,select,textarea,dialog'))return;
+  if(e.key==='Escape'){sel.clear();renderSel()}
+  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'){e.preventDefault();view.forEach(n=>sel.add(n));renderSel()}
+  else if(APP&&e.key==='Delete'&&sel.size){delSelected()}
 });
 $('#q').oninput=e=>{st.q=e.target.value;render();$('#q').focus()};
 $('#fCat').onchange=e=>{st.cat=e.target.value;render()};$('#fMove').onchange=e=>{st.mv=e.target.value;render()};
 $('#sort').onchange=e=>{st.sort=e.target.value;render()};$('#grp').onchange=e=>{st.grp=e.target.value;render()};
+$('#vS').onclick=()=>{st.size='s';render()};$('#vL').onclick=()=>{st.size='l';render()};
 $('#bClear').onclick=()=>{Object.assign(st,{q:'',cat:'',mv:'',labs:[]});render()};
-if(MODE==='app'){
-  $('#bSel').onclick=()=>{st.selmode=!st.selmode;document.body.classList.toggle('selmode',st.selmode);$('#selbar').style.display=st.selmode?'flex':'none';$('#bSel').textContent=st.selmode?'まとめて選ぶのをやめる':'まとめて選ぶ';if(!st.selmode)st.sel.clear();render()};
-  $('#sAll').onclick=()=>{filtered().forEach(x=>st.sel.add(x.n));render()};$('#sNone').onclick=()=>{st.sel.clear();render()};
-  const need=()=>{if(!st.sel.size){alert('先にアイコンをえらんでください（カードを押すとえらべます）');return false}return true};
-  $('#sAdd').onclick=()=>{if(!need())return;ask(st.sel.size+'個にラベルを付ける',labelInput('付けるラベル'),d=>{const v=clean(d.querySelector('input').value);if(!v)return false;
-    setIcons([...st.sel].map(n=>byName(n)).filter(x=>!x.l.includes(v)).map(x=>({n:x.n,l:[...x.l,v]})),st.sel.size+'個にラベル「'+v+'」を付けました')})};
-  $('#sDel').onclick=()=>{if(!need())return;ask(st.sel.size+'個からラベルを外す',labelInput('外すラベル'),d=>{const v=clean(d.querySelector('input').value);if(!v)return false;
-    setIcons([...st.sel].map(n=>byName(n)).filter(x=>x.l.includes(v)).map(x=>({n:x.n,l:x.l.filter(l=>l!==v)})),'ラベル「'+v+'」を外しました')})};
-  $('#sCat').onclick=()=>{if(!need())return;ask(st.sel.size+'個の分類を変える',catInput(''),d=>{const v=clean(d.querySelector('input').value);if(!v)return false;
-    setIcons([...st.sel].map(n=>({n,c:v})),st.sel.size+'個の分類を「'+v+'」にしました')})};
-  $('#bLab').onclick=()=>{const al=allLabels();
-    ask('ラベルの管理',al.length?al.map(([l,n])=>'<div class="lm"><span>'+E(l)+'（'+n+'個）</span><button class="btn" data-ren="'+E(l)+'">名前を変える</button><button class="btn warn" data-del="'+E(l)+'">消す</button></div>').join(''):'<p>ラベルはまだありません。</p>',()=>{});
-    $('#dB').onclick=e=>{const r=e.target.dataset.ren,dl=e.target.dataset.del;
-      if(r){const v=prompt('「'+r+'」の新しい名前',r);if(!v||!clean(v)||clean(v)===r)return;const nv=clean(v);$('#dlg').close();
-        setIcons(D.filter(x=>x.l.includes(r)).map(x=>({n:x.n,l:[...new Set(x.l.map(l=>l===r?nv:l))]})),'ラベル名を「'+nv+'」に変えました')}
-      if(dl){if(!confirm('ラベル「'+dl+'」を全部のアイコンから外します。よろしいですか？'))return;$('#dlg').close();
-        setIcons(D.filter(x=>x.l.includes(dl)).map(x=>({n:x.n,l:x.l.filter(l=>l!==dl)})),'ラベル「'+dl+'」を消しました')}}};
-  // つかんで動かす（ドラッグ＆ドロップ）。「台帳の順」のときだけ。別の分類（ラベル）の所に置くと、その分類（ラベル）になる
-  let dragN=null;const unmark=()=>document.querySelectorAll('.before,.drop,.dragging').forEach(z=>z.classList.remove('before','drop','dragging'));
-  document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.c[draggable]');if(!c)return;dragN=c.dataset.n;c.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragN)});
-  document.addEventListener('dragend',()=>{dragN=null;unmark()});
-  const zone=e=>e.target.closest('.w')||(e.target.closest('h2')&&e.target.closest('h2').nextElementSibling);
-  document.addEventListener('dragover',e=>{if(!dragN)return;const w=zone(e);if(!w)return;e.preventDefault();
+if(APP){
+  // つかんで動かす。選んでいるアイコンをつかむと、選んだもの全部がまとめて動く
+  let moving=null;const unmark=()=>document.querySelectorAll('.before,.drop,.dragging').forEach(z=>z.classList.remove('before','drop','dragging'));
+  const zone=e=>{const h=e.target.closest('h2');return e.target.closest('.w')||(h&&h.nextElementSibling)};
+  document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.c[draggable]');if(!c)return;
+    const n=c.dataset.n;moving=sel.has(n)?view.filter(k=>sel.has(k)):[n];
+    moving.forEach(k=>{const z=document.querySelector('.c[data-n="'+CSS.escape(k)+'"]');z&&z.classList.add('dragging')});
+    e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',n)});
+  document.addEventListener('dragend',()=>{moving=null;unmark()});
+  document.addEventListener('dragover',e=>{if(!moving)return;const w=zone(e);if(!w)return;e.preventDefault();
     document.querySelectorAll('.before,.drop').forEach(z=>z.classList.remove('before','drop'));
-    const c=e.target.closest('.c');if(c&&c.dataset.n!==dragN)c.classList.add('before');else if(!c)w.classList.add('drop')});
-  document.addEventListener('drop',async e=>{if(!dragN)return;const w=zone(e);if(!w)return;e.preventDefault();
-    const n=dragN,x=byName(n),c=e.target.closest('.c'),g=w.dataset.g;dragN=null;unmark();
-    if(c&&c.dataset.n===n)return;
-    const body={n};
-    if(c)body.before=c.dataset.n;else{const xs=[...w.querySelectorAll('.c')].map(z=>z.dataset.n).filter(z=>z!==n);if(xs.length)body.after=xs[xs.length-1]}
+    const c=e.target.closest('.c');if(c&&!moving.includes(c.dataset.n))c.classList.add('before');else if(!c){w.classList.add('drop');const h=w.previousElementSibling;h&&h.tagName==='H2'&&h.classList.add('drop')}});
+  document.addEventListener('drop',async e=>{if(!moving)return;const w=zone(e);if(!w)return;e.preventDefault();
+    const ns=moving,c=e.target.closest('.c'),g=w.dataset.g;moving=null;unmark();
+    if(c&&ns.includes(c.dataset.n))return;
+    const body={ns};
+    if(c)body.before=c.dataset.n;else{const xs=[...w.querySelectorAll('.c')].map(z=>z.dataset.n).filter(z=>!ns.includes(z));if(xs.length)body.after=xs[xs.length-1]}
     let note='';
-    if(st.grp==='c'&&g&&g!==x.c){body.c=g;note='・分類を「'+g+'」にしました'}
-    if(st.grp==='l'&&g&&g!=='（ラベルなし）'&&!x.l.includes(g)){body.l=[...x.l,g];note='・ラベル「'+g+'」を付けました'}
-    try{const j=await api('move',body);D=j.icons;render();msg('「'+n+'」を動かしました'+note)}catch(er){alert('動かせませんでした：'+er.message)}});
-  // 削除したアイコン（元に戻す）
+    if(st.grp==='c'&&g&&ns.some(n=>byName(n).c!==g)){body.c=g;note='・分類を「'+g+'」にしました'}
+    if(st.grp==='l'&&g&&g!=='（ラベルなし）'){body.addLabel=g;note='・ラベル「'+g+'」を付けました'}
+    try{const j=await api('move',body);D=j.icons;render();msg((ns.length>1?ns.length+'個':'「'+ns[0]+'」')+'を動かしました'+note)}catch(er){alert('動かせませんでした：'+er.message)}});
   $('#bTrash').onclick=async()=>{let j;try{j=await api('trash')}catch(er){alert(er.message);return}
-    ask('削除したアイコン',j.list.length?'<p style="font-size:12px;color:#666">「元に戻す」で、一覧のいちばん後ろに戻ります。</p>'+j.list.map(t=>'<div class="tr"><img src="/削除/'+encodeURIComponent(t.n)+'.png"><span>'+E(t.n)+'<br><small>'+E(t.when)+' に削除</small></span><button class="btn main" data-back="'+E(t.n)+'">元に戻す</button></div>').join(''):'<p>削除したアイコンはありません。</p>',()=>{});
+    ask('削除したアイコン',j.list.length?'<p class="lab">「元に戻す」で、一覧のいちばん後ろに戻ります。</p>'+j.list.map(t=>'<div class="tr"><img src="/削除/'+encodeURIComponent(t.n)+'.png"><span>'+E(t.n)+'<br><small>'+E(t.when)+' に削除</small></span><button class="btn main" data-back="'+E(t.n)+'">元に戻す</button></div>').join(''):'<p>削除したアイコンはありません。</p>',null);
     $('#dB').onclick=async e=>{const n=e.target.dataset.back;if(!n)return;
       try{const r=await api('restore',{n});D=r.icons;render();$('#dlg').close();msg('「'+n+'」を元に戻しました')}catch(er){alert('戻せませんでした：'+er.message)}}};
-  $('#bPub').onclick=async()=>{if(!confirm('今のラベル・分類を GitHub の公開ページに反映します。よろしいですか？\n（反映まで1分ほどかかります）'))return;
+  $('#bPub').onclick=async()=>{if(!confirm('今のラベル・分類・並び・削除を GitHub の公開ページに反映します。よろしいですか？\n（反映まで1分ほどかかります）'))return;
     const b=$('#bPub');b.disabled=true;b.textContent='公開しています…';
     try{const j=await api('publish');msg(j.message);alert(j.message)}catch(e){alert('公開できませんでした：'+e.message)}
     b.disabled=false;b.textContent='公開する（GitHub）'};
